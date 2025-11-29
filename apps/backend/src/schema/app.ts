@@ -8,14 +8,22 @@ export const BackendApp = new App(Schema, {
     try {
       return schema.toJsonSchema({
         fallback: {
-          date: (ctx) => ({
-            ...ctx.base,
-            type: 'string',
-            format: 'date-time',
-            description: ctx.after
-              ? `after ${ctx.after.toISOString()}`
-              : 'anytime',
-          }),
+          predicate(ctx) {
+            return { ...ctx.base, type: 'string' };
+          },
+          morph(ctx) {
+            return { ...ctx.base, ...ctx.out };
+          },
+          date: (ctx) => {
+            return {
+              code: 'date',
+              type: 'string',
+              format: 'date-time',
+              description: ctx.after
+                ? `after ${ctx.after.toISOString()}`
+                : 'anytime',
+            };
+          },
         },
       }) as SchemaObject;
     } catch (e) {

@@ -1,16 +1,21 @@
 import { type } from 'arktype';
 
 export const PaginationType = type({
-  'page?': type('string').pipe((i) => Number(i ?? 0)),
-  'size?': type('string').pipe((i) => Number(i ?? 10)),
-});
-
-export const BooleanType = type('"true" | "false" | boolean').pipe((i) =>
-  typeof i === 'string' ? i === 'true' : i
+  'page?': type('string.numeric'),
+  'size?': type('string.numeric'),
+}).pipe(
+  (data) => ({
+    page: Number(data.page ?? 0),
+    size: Number(data.size ?? 10),
+  }),
+  type({ page: 'number', size: 'number' })
 );
-
-export const DateType = type('string.date.iso | Date').pipe((i) => new Date(i));
 
 export type PaginationType = typeof PaginationType.infer;
 
-export type BooleanType = typeof BooleanType.infer;
+export const BooleanType = type('"true" | "false" | boolean').pipe(
+  (i) => (typeof i === 'string' ? i === 'true' : i),
+  type('boolean')
+);
+
+export const DateType = type('string.date.iso.parse').to('Date');

@@ -3,7 +3,7 @@ import { Schema as FileSchema } from '@app/file/schema';
 import { App, Controller, HttpMethod, Route } from '@fy-tools/rpc-server';
 import { type } from 'arktype';
 
-import { DateType } from './utils.js';
+import { BooleanType, DateType } from './utils.js';
 
 export const SubscriptionFrequencyType = type(
   '"daily" | "bi-weekly" | "monthly" | "monthly" | "quarterly" | "semi-annual" | "annually"'
@@ -42,7 +42,7 @@ export const ExpenseType = type({
   category: 'string',
   amount: 'number',
   budget_period_id: 'string',
-  'receipt_url?': 'string.url',
+  'receipt_url?': type('string.url.parse').to('string'),
   'due_date?': DateType,
   'paid_date?': DateType,
   'subscription?:': SubscriptionType,
@@ -80,7 +80,7 @@ export const Schema = new App()
       .route(
         new Route('', HttpMethod.POST).body(
           BudgetPeriodType.omit('id').merge({
-            'with_subscriptions?': 'boolean',
+            'with_subscriptions?': BooleanType,
           })
         )
       )
