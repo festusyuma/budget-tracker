@@ -54,11 +54,13 @@ export const Schema = new App()
   .controller(
     new Controller('subscriptions')
       .route(
-        new Route('', HttpMethod.POST).body(
-          SubscriptionType.omit('next_date', 'id')
-        )
+        new Route('', HttpMethod.POST)
+          .body(SubscriptionType.omit('next_date', 'id'))
+          .authorized()
       )
-      .route(new Route('', HttpMethod.PATCH).body(SubscriptionType))
+      .route(
+        new Route('', HttpMethod.PATCH).body(SubscriptionType).authorized()
+      )
       .route(
         new Route('', HttpMethod.GET)
           .query(
@@ -68,26 +70,29 @@ export const Schema = new App()
             })
           )
           .response(type({ data: SubscriptionType.array() }))
+          .authorized()
       )
       .route(
-        new Route(':subscription_id', HttpMethod.DELETE).params(
-          type({ subscription_id: 'string' })
-        )
+        new Route(':subscription_id', HttpMethod.DELETE)
+          .params(type({ subscription_id: 'string' }))
+          .authorized()
       )
   )
   .controller(
     new Controller('budget-period')
       .route(
-        new Route('', HttpMethod.POST).body(
-          BudgetPeriodType.omit('id').merge({
-            'with_subscriptions?': BooleanType,
-          })
-        )
+        new Route('', HttpMethod.POST)
+          .body(
+            BudgetPeriodType.omit('id').merge({
+              'with_subscriptions?': BooleanType,
+            })
+          )
+          .authorized()
       )
       .route(
-        new Route('', HttpMethod.GET).response(
-          type({ data: BudgetPeriodType.array() })
-        )
+        new Route('', HttpMethod.GET)
+          .response(type({ data: BudgetPeriodType.array() }))
+          .authorized()
       )
       .route(
         new Route(':budget_period_id', HttpMethod.GET)
@@ -100,53 +105,62 @@ export const Schema = new App()
               }),
             })
           )
+          .authorized()
       )
       .route(
-        new Route(':budget_period_id', HttpMethod.DELETE).params(
-          type({ budget_period_id: 'string' })
-        )
+        new Route(':budget_period_id', HttpMethod.DELETE)
+          .params(type({ budget_period_id: 'string' }))
+          .authorized()
       )
       .route(
         new Route(':budget_period_id/receipt', HttpMethod.POST)
           .params(type({ budget_period_id: 'string' }))
           .body(type({ receipt_url: UrlType }))
+          .authorized()
       )
       .route(
         new Route('history', HttpMethod.GET)
           .query(type({ start_date: DateType, end_date: DateType }))
           .response(type({ data: BudgetPeriodType.array() }))
+          .authorized()
       )
   )
   .controller(
     new Controller('income')
-      .route(new Route('', HttpMethod.POST).body(IncomeType.omit('id')))
-      .route(new Route('', HttpMethod.PATCH).body(IncomeType))
       .route(
-        new Route(':income_id', HttpMethod.DELETE).params(
-          type({ income_id: 'string' })
-        )
+        new Route('', HttpMethod.POST).body(IncomeType.omit('id')).authorized()
+      )
+      .route(new Route('', HttpMethod.PATCH).body(IncomeType).authorized())
+      .route(
+        new Route(':income_id', HttpMethod.DELETE)
+          .params(type({ income_id: 'string' }))
+          .authorized()
       )
   )
   .controller(
     new Controller('expense')
       .route(
-        new Route('', HttpMethod.POST).body(
-          ExpenseType.omit('id', 'subscription?:').merge({
-            'subscription_id?': 'string',
-          })
-        )
+        new Route('', HttpMethod.POST)
+          .body(
+            ExpenseType.omit('id', 'subscription?:').merge({
+              'subscription_id?': 'string',
+            })
+          )
+          .authorized()
       )
       .route(
-        new Route('', HttpMethod.PATCH).body(
-          ExpenseType.omit('subscription?:').merge({
-            'subscription_id?': 'string',
-          })
-        )
+        new Route('', HttpMethod.PATCH)
+          .body(
+            ExpenseType.omit('subscription?:').merge({
+              'subscription_id?': 'string',
+            })
+          )
+          .authorized()
       )
       .route(
-        new Route(':expense_id', HttpMethod.DELETE).params(
-          type({ expense_id: 'string' })
-        )
+        new Route(':expense_id', HttpMethod.DELETE)
+          .params(type({ expense_id: 'string' }))
+          .authorized()
       )
   )
   .controller(
