@@ -8,11 +8,8 @@ import type { Expense } from '../db/types';
 export class ExpenseRepo {
   constructor(private db: DbService) {}
 
-  create(data: Insertable<Expense>) {
-    return this.db
-      .insertInto('Expense')
-      .values(data)
-      .executeTakeFirstOrThrow();
+  create(data: Insertable<Expense> | Array<Insertable<Expense>>) {
+    return this.db.insertInto('Expense').values(data).executeTakeFirstOrThrow();
   }
 
   updateById(id: string, data: Updateable<Expense>) {

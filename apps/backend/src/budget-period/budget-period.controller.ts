@@ -5,6 +5,7 @@ import {
   budgetPeriod,
   createBudgetPeriod,
   deleteBudgetPeriod,
+  getBudgetPeriod,
   getBudgetPeriodHistory,
   getBudgetPeriods,
 } from './types';
@@ -21,6 +22,12 @@ export class BudgetPeriodController {
   @getBudgetPeriods.Handler
   async list(@getBudgetPeriods.Query() _q: Query<getBudgetPeriods>) {
     const data = await this.service.list();
+    return { data };
+  }
+
+  @getBudgetPeriod.Handler
+  async get(@getBudgetPeriod.Param() params: Params<getBudgetPeriod>) {
+    const data = await this.service.get(params);
     return { data };
   }
 

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Insertable } from 'kysely';
+import { DateTime } from 'luxon';
 
 import { DbService } from '../db/db.service';
 import type { BudgetPeriod } from '../db/types';
@@ -17,9 +18,14 @@ export class BudgetPeriodRepo {
   }
 
   list() {
+    const today = DateTime.now().startOf('day').toJSDate();
+
     return this.db
       .selectFrom('BudgetPeriod')
       .selectAll()
+      .where((wb) =>
+        wb.and([wb('start_date', '<=', today), wb('end_date', '>=', today)])
+      )
       .orderBy('start_date', 'desc')
       .execute();
   }
@@ -50,10 +56,27 @@ export class BudgetPeriodRepo {
 
   getExpenses(id: string) {
     return this.db
-      .selectFrom('Expense')
+      .selectFrom('Expense as e')
+      .selectAll('e')
+      .where('e.budget_period_id', '=', id)
+      .orderBy('e.paid_date', 'desc')
+      .select((sb) => [
+        sb
+          .selectFrom('Subscription as s')
+          .select(['s.frequency', 's.logo', 's.id'])
+          .whereRef('s.id', '=', 'e.subscription_id')
+          .as('subscription'),
+      ])
+      .execute();
+  }
+
+  getSubscriptionsDueInRange(range: { start_date: Date; end_date: Date }) {
+    return this.db
+      .selectFrom('Subscription')
       .selectAll()
-      .where('budget_period_id', '=', id)
-      .orderBy('paid_date', 'desc')
+      .where('next_date', '>=', range.start_date)
+      .where('next_date', '<=', range.end_date)
+      .orderBy('next_date', 'asc')
       .execute();
   }
 
