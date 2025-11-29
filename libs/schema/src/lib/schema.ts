@@ -5,11 +5,11 @@ import { type } from 'arktype';
 
 import { DateType } from './utils.js';
 
-const SubscriptionFrequencyType = type(
+export const SubscriptionFrequencyType = type(
   '"daily" | "bi-weekly" | "monthly" | "monthly" | "quarterly" | "semi-annual" | "annually"'
 );
 
-const SubscriptionType = type({
+export const SubscriptionType = type({
   id: 'string',
   name: 'string',
   'logo?': 'string',
@@ -20,14 +20,14 @@ const SubscriptionType = type({
   category: 'string',
 });
 
-const BudgetPeriodType = type({
+export const BudgetPeriodType = type({
   id: 'string',
   start_date: DateType,
   end_date: DateType,
   name: 'string',
 });
 
-const IncomeType = type({
+export const IncomeType = type({
   id: 'string',
   name: 'string',
   category: 'string',
@@ -36,7 +36,7 @@ const IncomeType = type({
   budget_period: 'string',
 });
 
-const ExpenseType = type({
+export const ExpenseType = type({
   id: 'string',
   name: 'string',
   category: 'string',

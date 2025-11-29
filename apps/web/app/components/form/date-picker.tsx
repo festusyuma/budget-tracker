@@ -3,8 +3,6 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import { cn, FormInputProps } from '@/app/utils';
 
-import { DateIcon } from '../icons/date-icon';
-
 interface CustomFormDateProps extends FormInputProps {
   minDate?: Date;
   maxDate?: Date;
@@ -42,7 +40,6 @@ export function CustomFormDate({
               showMonthYearPicker={showYear}
               showYearPicker={showYear}
               showIcon
-              icon={<DateIcon />}
               toggleCalendarOnIconClick
               disabled={disabled}
               minDate={minDate}

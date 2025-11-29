@@ -16,7 +16,7 @@ const params = type({ ENVIRONMENT: 'string' })(process.env);
 if (params instanceof type.errors) throw params;
 
 const environment = params.ENVIRONMENT;
-const appName = 'redemption';
+const appName = 'budget-tracker';
 
 class AppStack extends cdk.Stack {
   constructor(scope, id, props) {

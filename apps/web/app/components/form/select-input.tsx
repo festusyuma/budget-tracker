@@ -1,12 +1,11 @@
 'use client';
 
-import { ChevronDownIcon } from '@radix-ui/react-icons';
+import { CheckIcon, ChevronDownIcon } from '@radix-ui/react-icons';
 import { Key, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 import { cn } from '@/app/utils';
 
-import { CheckedIcon } from '../icons/checked';
 import { Command, CommandGroup, CommandItem, CommandList } from '../ui/command';
 import {
   FormControl,
@@ -94,7 +93,7 @@ export function SelectInput<T extends Key>(props: FormProps<T>) {
                         <div className="w-full flex justify-between gap-4">
                           {item?.label}
 
-                          {item.value === value && <CheckedIcon />}
+                          {item.value === value && <CheckIcon />}
                         </div>
                       </CommandItem>
                     ))}

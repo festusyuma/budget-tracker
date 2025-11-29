@@ -1,6 +1,5 @@
 'use server';
 
-import { InferResponse } from '@fy-tools/rpc-client';
 import { redirect } from 'next/navigation';
 
 import { setAuthToken } from '@/api/util/auth';
@@ -39,13 +38,3 @@ export const completeFileUpload = createApi(
   client.FILE.$patch_COMPLETE_UPLOAD
 );
 export type completeFileUpload = typeof completeFileUpload;
-
-export const getAirtimeRedeemed = createApi(
-  [],
-  client.AIRTIME__REDEEMED.$get_DEFAULT,
-  { authorized: false }
-);
-
-export type getAirtimeRedeemedType = typeof getAirtimeRedeemed.Infer;
-export type airtimeRedeemedData = InferResponse<getAirtimeRedeemedType>;
-export type airtimeRedeemedDataObj = airtimeRedeemedData['data'][number];
