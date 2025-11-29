@@ -1,5 +1,5 @@
 # Run on push to branch
-name: Build and Deploy
+name: Check PR
 
 on:
   pull_request:
