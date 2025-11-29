@@ -164,36 +164,15 @@ export const Schema = new App()
       )
   )
   .controller(
-    new Controller('auth/custom')
-      .route(
-        new Route('create-user', HttpMethod.POST)
-          .body(
-            type({
-              email: 'string.email',
-              password: 'string',
-            })
-          )
-          .response(type({ hello: 'string' }))
+    new Controller('profile').route(
+      new Route('', HttpMethod.GET).response(
+        type({
+          email: 'string',
+          first_name: 'string',
+          last_name: 'string',
+        })
       )
-      .route(
-        new Route('login', HttpMethod.POST)
-          .body(
-            type({
-              email: 'string.email',
-              password: 'string',
-            })
-          )
-          .response(
-            type({
-              nextStep: 'string',
-              authToken: {
-                access: 'string',
-                refresh: 'string',
-                expiresIn: 'number',
-              },
-            })
-          )
-      )
+    )
   )
   .error(400, type({ message: type('string').array() }))
   .error('default', type({ message: 'string' }));

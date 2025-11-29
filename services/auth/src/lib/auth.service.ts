@@ -66,7 +66,9 @@ export class AuthService extends CognitoIdentityProviderClient {
     };
   }
 
-  async createUser(payload: Body<createUserRoute>) {
+  async createUser(
+    payload: Body<createUserRoute> & { verified?: boolean; group?: string }
+  ) {
     const attributes: AttributeType[] = [];
 
     for (const key in payload.attributes) {

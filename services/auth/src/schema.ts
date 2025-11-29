@@ -35,9 +35,7 @@ export const Schema = new Controller('auth')
         type({
           username: 'string.email',
           password: 'string',
-          attributes: 'Partial<Record<string, string | number | boolean>>',
-          'group?': 'string',
-          'verified?': 'boolean',
+          'attributes?': 'Partial<Record<string, string | number | boolean>>',
         })
       )
       .response(type({ created: 'true' }))
@@ -78,7 +76,7 @@ export const Schema = new Controller('auth')
       .response(
         type({
           username: 'string',
-          attributes: 'Record<string, string>',
+          'attributes?': 'Record<string, string>',
           'group?': 'string',
         })
       )

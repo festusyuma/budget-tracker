@@ -33,10 +33,3 @@ export const BackendApp = new App(Schema, {
   },
 });
 
-export const customAuthController = BackendApp.C.AUTH___CUSTOM;
-
-export const createUserRoute = customAuthController.R.$post_CREATE__USER;
-export type createUserRoute = typeof createUserRoute._schema;
-
-export const loginRoute = customAuthController.R.$post_LOGIN;
-export type loginRoute = typeof loginRoute._schema;

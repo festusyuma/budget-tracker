@@ -1,18 +1,14 @@
-// import { CacheModule } from '@nestjs/cache-manager';
-// import { EmailModule } from '@app/email';
 import { FileModule } from '@app/file';
 import { Global, Module } from '@nestjs/common';
 
 import { EnvModule } from './env.module';
 import { EnvService } from './env.service';
 import { ModelService } from './model.service';
-// import { SnsService } from './sns.service';
 
 @Global()
 @Module({
   imports: [
     EnvModule,
-    // CacheModule.register(),
     FileModule.registerAsync({
       async useFactory(env: EnvService) {
         return {
@@ -23,13 +19,6 @@ import { ModelService } from './model.service';
       },
       inject: [EnvService],
     }),
-    // EmailModule.registerAsync({
-    //   async useFactory() {
-    //     return {
-    //       templates: {},
-    //     };
-    //   },
-    // }),
   ],
   providers: [ModelService],
   exports: [EnvModule, ModelService],

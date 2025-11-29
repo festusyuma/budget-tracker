@@ -9,7 +9,7 @@ import { DbService } from '../db/db.service';
 import { DB } from '../db/types';
 
 @Injectable()
-export class UserRepo {
+export class ProfileRepo {
   constructor(private db: DbService) {}
 
   findByIdentifier<

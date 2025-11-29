@@ -33,9 +33,7 @@ export class BudgetPeriodController {
   }
 
   @deleteBudgetPeriod.Handler
-  async remove(
-    @deleteBudgetPeriod.Param() params: Params<deleteBudgetPeriod>
-  ) {
+  async remove(@deleteBudgetPeriod.Param() params: Params<deleteBudgetPeriod>) {
     await this.service.remove(params);
   }
 
@@ -49,7 +47,8 @@ export class BudgetPeriodController {
 
   @createBudgetPeriodReceipt.Handler
   async createReceipt(
-    @createBudgetPeriodReceipt.Param() params: Params<createBudgetPeriodReceipt>,
+    @createBudgetPeriodReceipt.Param()
+    params: Params<createBudgetPeriodReceipt>,
     @createBudgetPeriodReceipt.Body() body: Body<createBudgetPeriodReceipt>
   ) {
     await this.service.createFromReceipt(params, body);
