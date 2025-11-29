@@ -16,3 +16,8 @@ export type deleteBudgetPeriod = typeof deleteBudgetPeriod._schema;
 
 export const getBudgetPeriodHistory = budgetPeriod.R.$get_HISTORY;
 export type getBudgetPeriodHistory = typeof getBudgetPeriodHistory._schema;
+
+export const createBudgetPeriodReceipt =
+  budgetPeriod.R['$post_:BUDGET_PERIOD_ID___RECEIPT'];
+export type createBudgetPeriodReceipt =
+  typeof createBudgetPeriodReceipt._schema;

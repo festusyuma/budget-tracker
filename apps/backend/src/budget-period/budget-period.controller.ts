@@ -4,6 +4,7 @@ import { BudgetPeriodService } from './budget-period.service';
 import {
   budgetPeriod,
   createBudgetPeriod,
+  createBudgetPeriodReceipt,
   deleteBudgetPeriod,
   getBudgetPeriod,
   getBudgetPeriodHistory,
@@ -44,5 +45,13 @@ export class BudgetPeriodController {
   ) {
     const data = await this.service.history(query);
     return { data };
+  }
+
+  @createBudgetPeriodReceipt.Handler
+  async createReceipt(
+    @createBudgetPeriodReceipt.Param() params: Params<createBudgetPeriodReceipt>,
+    @createBudgetPeriodReceipt.Body() body: Body<createBudgetPeriodReceipt>
+  ) {
+    await this.service.createFromReceipt(params, body);
   }
 }

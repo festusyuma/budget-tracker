@@ -19,3 +19,5 @@ export const BooleanType = type('"true" | "false" | boolean').pipe(
 );
 
 export const DateType = type('string.date.iso.parse').to('Date');
+
+export const UrlType = type('string.url.parse').to('string');

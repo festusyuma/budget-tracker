@@ -3,9 +3,11 @@ import { HttpException, Injectable } from '@nestjs/common';
 import { HttpStatusCode } from 'axios';
 
 import { ExpenseRepo } from '../expense/expense.repo';
+import { extractExpensesFromReceipt } from '../expense/receipt.parser';
 import { BudgetPeriodRepo } from './budget-period.repo';
 import {
   createBudgetPeriod,
+  createBudgetPeriodReceipt,
   deleteBudgetPeriod,
   getBudgetPeriod,
   getBudgetPeriodHistory,
@@ -78,5 +80,25 @@ export class BudgetPeriodService {
       start_date: query.start_date,
       end_date: query.end_date,
     });
+  }
+
+  async createFromReceipt(
+    params: Params<createBudgetPeriodReceipt>,
+    payload: Body<createBudgetPeriodReceipt>
+  ) {
+    const parsed = await extractExpensesFromReceipt(payload.receipt_url);
+    if (!parsed.length) return;
+
+    await this.expenseRepo.create(
+      parsed.map((e) => ({
+        name: e.name,
+        category: e.category ?? 'uncategorized',
+        amount: e.amount.toString(),
+        budget_period_id: params.budget_period_id,
+        due_date: e.paid_date ?? null,
+        paid_date: e.paid_date ?? null,
+        receipt_url: payload.receipt_url,
+      }))
+    );
   }
 }
