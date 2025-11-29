@@ -31,22 +31,6 @@ export class BudgetPeriodRepo {
       .executeTakeFirst();
   }
 
-  attachAllSubscriptions(budget_period_id: string) {
-    // Insert join rows for all subscriptions for this budget period
-    return this.db
-      .insertInto('BudgetPeriodSubscription')
-      .columns(['subscription_id', 'budget_period_id'])
-      .expression((eb) =>
-        eb
-          .selectFrom('Subscription')
-          .select((eb2) => [
-            eb2.ref('Subscription.id').as('subscription_id'),
-            eb2.val(budget_period_id).as('budget_period_id'),
-          ])
-      )
-      .execute();
-  }
-
   getById(id: string) {
     return this.db
       .selectFrom('BudgetPeriod')
@@ -70,16 +54,6 @@ export class BudgetPeriodRepo {
       .selectAll()
       .where('budget_period_id', '=', id)
       .orderBy('paid_date', 'desc')
-      .execute();
-  }
-
-  getSubscriptions(id: string) {
-    return this.db
-      .selectFrom('BudgetPeriodSubscription as bps')
-      .innerJoin('Subscription as s', 's.id', 'bps.subscription_id')
-      .selectAll('s')
-      .where('bps.budget_period_id', '=', id)
-      .orderBy('s.name', 'asc')
       .execute();
   }
 

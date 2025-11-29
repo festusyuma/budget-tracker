@@ -12,12 +12,12 @@ export const SubscriptionFrequencyType = type(
 export const SubscriptionType = type({
   id: 'string',
   name: 'string',
-  'logo?': 'string',
   amount: 'number',
   frequency: SubscriptionFrequencyType,
   start_date: DateType,
   next_date: DateType,
   category: 'string',
+  'logo?': 'string',
 });
 
 export const BudgetPeriodType = type({
@@ -33,7 +33,7 @@ export const IncomeType = type({
   category: 'string',
   amount: 'number',
   paid_date: DateType,
-  budget_period: 'string',
+  budget_period_id: 'string',
 });
 
 export const ExpenseType = type({
@@ -41,8 +41,11 @@ export const ExpenseType = type({
   name: 'string',
   category: 'string',
   amount: 'number',
+  budget_period_id: 'string',
+  'receipt_url?': 'string.url',
+  'due_date?': DateType,
   'paid_date?': DateType,
-  budget_period: 'string',
+  'subscription?:': SubscriptionType,
 });
 
 export const Schema = new App()
@@ -94,7 +97,6 @@ export const Schema = new App()
               data: BudgetPeriodType.merge({
                 income: IncomeType.array(),
                 expenses: ExpenseType.array(),
-                subscriptions: SubscriptionType.array(),
               }),
             })
           )
@@ -122,8 +124,20 @@ export const Schema = new App()
   )
   .controller(
     new Controller('expense')
-      .route(new Route('', HttpMethod.POST).body(ExpenseType.omit('id')))
-      .route(new Route('', HttpMethod.PATCH).body(ExpenseType))
+      .route(
+        new Route('', HttpMethod.POST).body(
+          ExpenseType.omit('id', 'subscription?:').merge({
+            'subscription_id?': 'string',
+          })
+        )
+      )
+      .route(
+        new Route('', HttpMethod.PATCH).body(
+          ExpenseType.omit('subscription?:').merge({
+            'subscription_id?': 'string',
+          })
+        )
+      )
       .route(
         new Route(':expense_id', HttpMethod.DELETE).params(
           type({ expense_id: 'string' })

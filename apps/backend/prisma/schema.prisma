@@ -28,9 +28,11 @@ model Subscription {
   start_date DateTime
   next_date  DateTime
   category   String
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
 
   // relations
-  budget_periods BudgetPeriodSubscription[]
+  expenses Expense[]
 
   @@index([start_date])
   @@index([next_date])
@@ -42,27 +44,16 @@ model BudgetPeriod {
   start_date DateTime
   end_date   DateTime
   name       String
+  created_at DateTime @default(now())
+  updated_at DateTime @default(now())
 
   // relations
-  incomes       Income[]
-  expenses      Expense[]
-  subscriptions BudgetPeriodSubscription[]
+  incomes  Income[]
+  expenses Expense[]
 
   @@index([start_date, end_date])
   @@index([start_date])
   @@index([end_date])
-}
-
-model BudgetPeriodSubscription {
-  subscription_id  String @db.Uuid
-  budget_period_id String @db.Uuid
-
-  subscription  Subscription @relation(fields: [subscription_id], references: [id], onDelete: Cascade)
-  budget_period BudgetPeriod @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
-
-  @@id([subscription_id, budget_period_id])
-  @@index([subscription_id])
-  @@index([budget_period_id])
 }
 
 model Income {
@@ -70,14 +61,16 @@ model Income {
   name             String
   category         String
   amount           Decimal  @db.Decimal(15, 2)
-  paid_date        DateTime
   budget_period_id String   @db.Uuid
+  paid_date        DateTime
+  created_at       DateTime @default(now())
+  updated_at       DateTime @default(now())
 
   // relations
   budget_period BudgetPeriod @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
 
-  @@index([budget_period_id])
   @@index([budget_period_id, category])
+  @@index([budget_period_id])
   @@index([category])
 }
 
@@ -86,13 +79,23 @@ model Expense {
   name             String
   category         String
   amount           Decimal   @db.Decimal(15, 2)
-  paid_date        DateTime?
   budget_period_id String    @db.Uuid
+  receipt_url      String?
+  subscription_id  String?   @db.Uuid
+  due_date         DateTime?
+  paid_date        DateTime?
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @default(now())
 
   // relations
-  budget_period BudgetPeriod @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
+  budget_period BudgetPeriod  @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
+  subscription  Subscription? @relation(fields: [subscription_id], references: [id], onDelete: Cascade)
 
   @@index([budget_period_id])
   @@index([budget_period_id, category])
+  @@index([budget_period_id, receipt_url])
+  @@index([budget_period_id, subscription_id])
   @@index([category])
+  @@index([receipt_url])
+  @@index([subscription_id])
 }

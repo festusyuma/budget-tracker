@@ -5,7 +5,6 @@ import { BudgetPeriodRepo } from './budget-period.repo';
 import {
   createBudgetPeriod,
   deleteBudgetPeriod,
-  getBudgetPeriod,
   getBudgetPeriodHistory,
 } from './types';
 
@@ -14,28 +13,12 @@ export class BudgetPeriodService {
   constructor(private repo: BudgetPeriodRepo) {}
 
   async create(payload: Body<createBudgetPeriod>) {
-    const { with_subscriptions, ...bp } = payload;
-    const created = await this.repo.create(bp);
-    if (with_subscriptions) {
-      await this.repo.attachAllSubscriptions(created.id);
-    }
+    const { with_subscriptions: _with_subscriptions, ...bp } = payload;
+    await this.repo.create(bp);
   }
 
   list() {
     return this.repo.list();
-  }
-
-  async get(params: Params<getBudgetPeriod>) {
-    const base = await this.repo.getById(params.budget_period_id);
-    if (!base) return null;
-
-    const [income, expenses, subscriptions] = await Promise.all([
-      this.repo.getIncomes(base.id),
-      this.repo.getExpenses(base.id),
-      this.repo.getSubscriptions(base.id),
-    ]);
-
-    return { ...base, income, expenses, subscriptions };
   }
 
   async remove(params: Params<deleteBudgetPeriod>) {

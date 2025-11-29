@@ -9,26 +9,31 @@ export type BudgetPeriod = {
   start_date: Timestamp;
   end_date: Timestamp;
   name: string;
-};
-export type BudgetPeriodSubscription = {
-  subscription_id: string;
-  budget_period_id: string;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
 };
 export type Expense = {
   id: Generated<string>;
   name: string;
   category: string;
   amount: string;
-  paid_date: Timestamp | null;
   budget_period_id: string;
+  receipt_url: string | null;
+  subscription_id: string | null;
+  due_date: Timestamp | null;
+  paid_date: Timestamp | null;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
 };
 export type Income = {
   id: Generated<string>;
   name: string;
   category: string;
   amount: string;
-  paid_date: Timestamp;
   budget_period_id: string;
+  paid_date: Timestamp;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
 };
 export type Subscription = {
   id: Generated<string>;
@@ -39,6 +44,8 @@ export type Subscription = {
   start_date: Timestamp;
   next_date: Timestamp;
   category: string;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
 };
 export type User = {
   id: Generated<string>;
@@ -50,7 +57,6 @@ export type User = {
 };
 export type DB = {
   BudgetPeriod: BudgetPeriod;
-  BudgetPeriodSubscription: BudgetPeriodSubscription;
   Expense: Expense;
   Income: Income;
   Subscription: Subscription;
