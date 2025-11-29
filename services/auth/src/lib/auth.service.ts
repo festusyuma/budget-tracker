@@ -103,7 +103,7 @@ export class AuthService extends CognitoIdentityProviderClient {
       })
     );
 
-    if (payload.verified && payload.attributes['email']) {
+    if (payload.verified && payload.attributes?.['email']) {
       try {
         await this.send(
           new AdminUpdateUserAttributesCommand({
