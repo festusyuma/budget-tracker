@@ -1,0 +1,1 @@
+To add new app - npx nx g @nx/next:app apps/my-new-app

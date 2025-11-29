@@ -1,0 +1,10 @@
+{
+  "loadBalancer": {
+    "priorities": {
+      "/redemption-dashboard/production/base": 1000,
+      "/redemption-dashboard/production/api": 1001,
+      "/redemption-dashboard/festus-dev/base": 1002,
+      "/redemption-dashboard/festus-dev/api": 1003
+    }
+  }
+}

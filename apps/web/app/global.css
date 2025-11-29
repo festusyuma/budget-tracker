@@ -1,0 +1,76 @@
+@import url('https://fonts.cdnfonts.com/css/br-firma');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply p-0 m-0 box-border font-firma;
+
+  &::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply bg-grey rounded-lg;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-button rounded-lg;
+  }
+}
+
+.no-scroll-bar {
+  &::-webkit-scrollbar {
+    @apply hidden w-0;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply hidden;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply hidden;
+  }
+}
+
+body {
+  @apply overflow-x-hidden min-h-screen bg-[#F2F2F2];
+
+  &::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply bg-grey rounded-lg;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-button rounded-lg;
+  }
+}
+
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  @apply m-0;
+}
+
+.react-datepicker__input-container .react-datepicker__calendar-icon {
+  @apply right-0 top-1 w-5 h-5 z-50 cursor-pointer;
+}
+
+.react-datepicker__view-calendar-icon input {
+  padding: 0.5rem 0.75rem !important;
+}
+
+@layer utilities {
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}

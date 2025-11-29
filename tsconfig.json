@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/backend"
+    },
+    {
+      "path": "./services/cache"
+    },
+    {
+      "path": "./services/env"
+    },
+    {
+      "path": "./apps/web"
+    },
+    {
+      "path": "./services/auth"
+    },
+    {
+      "path": "./services/file"
+    },
+    {
+      "path": "./services/email"
+    },
+    {
+      "path": "./libs/types"
+    },
+    {
+      "path": "./libs/schema"
+    }
+  ]
+}

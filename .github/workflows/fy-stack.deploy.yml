@@ -1,0 +1,108 @@
+# Run on push to branch
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    environment: ${{ (github.ref_name == 'main' && 'production') || github.ref_name }}
+    env:
+      CRON_ENABLED: true
+      APP_ENVIRONMENT: ${{ (github.ref_name == 'main' && 'production') || github.ref_name }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-skip-session-tagging: true
+          role-to-assume: ${{ vars.AWS_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Fetch Build Secrets
+        uses: aws-actions/aws-secretsmanager-get-secrets@v2
+        with:
+          secret-ids: |
+            DB,${{ vars.DB_CREDENTIALS }}
+            BUILD,${{ vars.SECRET_ID }}
+          name-transformation: 'uppercase'
+          parse-json-secrets: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version: 20
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            apps/*/node_modules
+            libs/*/node_modules
+            services/*/node_modules
+          key: ${{ runner.os }}-node_modules-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node_modules
+
+      - name: Cache Build
+        uses: actions/cache@v4
+        with:
+          path: .nx
+          key: ${{ runner.os }}-build-${{ hashFiles('**/package-lock.json') }}-${{ hashFiles('apps/**/*', 'services/**/*', 'libs/**/*') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install dependencies
+        run: npm i --prefer-offline --no-audit
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: RDS Cert
+        run: echo "${{ env.BUILD_RDS_CERT }}" | tee rds-cert.pem apps/backend/src/assets/rds-cert.pem >> /dev/null
+
+      - name: Build Apps
+        run: npm run build:all
+
+      - name: Deploy Apps
+        env:
+          DATABASE_URL: ${{ format('postgresql://{0}:{1}@{2}:{3}/redemption_dashboard?schema=public&sslmode=require&sslrootcert=rds-cert.pem', env.DB_USERNAME, env.DB_PASSWORD, env.DB_HOST, env.DB_PORT) }}
+          ENVIRONMENT: ${{ env.APP_ENVIRONMENT }}
+        run: npx nx deploy -- --require-approval never --outputs-file app.json
+
+      - name: Get App Secrets Name
+        id: get_app_secrets
+        run: |
+          SECRETS=$(jq -r '."redemption-${{ env.APP_ENVIRONMENT }}".appSecrets' app.json)
+          echo "app_secrets=$SECRETS" >> $GITHUB_OUTPUT
+
+      - name: Fetch App Secrets
+        uses: aws-actions/aws-secretsmanager-get-secrets@v2
+        with:
+          secret-ids: |
+            ,${{ steps.get_app_secrets.outputs.app_secrets }}
+          name-transformation: none
+          parse-json-secrets: true
+
+      - name: Deploy Migrations
+        env:
+          DATABASE_URL: ${{ format('postgresql://{0}:{1}@{2}:{3}/redemption_dashboard?schema=public&sslmode=require&sslrootcert=rds-cert.pem', env.DB_USERNAME, env.DB_PASSWORD, env.DB_HOST, env.DB_PORT) }}
+        run: npx nx db:deploy backend
+
+#      - name: Run Seeds
+#        env:
+#          NESTLE_ADMIN_EMAIL: ${{ env.BUILD_NESTLE_ADMIN_EMAIL }}
+#          NESTLE_ADMIN_PASSWORD: ${{ env.BUILD_NESTLE_ADMIN_PASSWORD }}
+#        run: npx nx seed backend
+

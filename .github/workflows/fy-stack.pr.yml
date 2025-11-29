@@ -1,0 +1,57 @@
+# Run on push to branch
+name: Build and Deploy
+
+on:
+  pull_request:
+    branches:
+      - main
+      # add additional branch names if needed
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  ENVIRONMENT: ${{ (github.ref_name == 'main' && 'production') || github.ref_name }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          node-version: 20
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            apps/*/node_modules
+            libs/*/node_modules
+            services/*/node_modules
+          key: ${{ runner.os }}-node_modules-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node_modules
+
+      - name: Cache Build
+        uses: actions/cache@v4
+        with:
+          path: .nx
+          key: ${{ runner.os }}-build-${{ hashFiles('apps/**/*', 'services/**/*', 'libs/**/*') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ hashFiles('**/package-lock.json') }}
+
+      - name: Install dependencies
+        run: npm i --prefer-offline --no-audit
+
+      - name: Lint Apps
+        run: npx nx run-many --t lint
+
+      - name: Build apps
+        run: npx nx run-many --t build --parallel
