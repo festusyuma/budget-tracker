@@ -32,13 +32,3 @@ export type createUserRoute = typeof createUserRoute._schema;
 
 export const loginRoute = customAuthController.R.$post_LOGIN;
 export type loginRoute = typeof loginRoute._schema;
-
-export const airtimeRedeemedController = BackendApp.C.AIRTIME__REDEEMED;
-
-export const getAirtimeRedeemedRoute = airtimeRedeemedController.R.$get_DEFAULT;
-export type getAirtimeRedeemedRoute = typeof getAirtimeRedeemedRoute._schema;
-
-export const getAirtimeRedeemedStatsRoute =
-  airtimeRedeemedController.R.$get_STATS;
-export type getAirtimeRedeemedStatsRoute =
-  typeof getAirtimeRedeemedStatsRoute._schema;

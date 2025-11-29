@@ -13,8 +13,86 @@ datasource db {
 model User {
   id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   email      String   @unique
-  firstName  String
-  lastName   String
+  first_name String
+  last_name  String
   created_at DateTime @default(now())
   updated_at DateTime @default(now())
+}
+
+model Subscription {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String
+  logo       String?
+  amount     Decimal  @db.Decimal(15, 2)
+  frequency  String
+  start_date DateTime
+  next_date  DateTime
+  category   String
+
+  // relations
+  budget_periods BudgetPeriodSubscription[]
+
+  @@index([start_date])
+  @@index([next_date])
+  @@index([category])
+}
+
+model BudgetPeriod {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  start_date DateTime
+  end_date   DateTime
+  name       String
+
+  // relations
+  incomes       Income[]
+  expenses      Expense[]
+  subscriptions BudgetPeriodSubscription[]
+
+  @@index([start_date, end_date])
+  @@index([start_date])
+  @@index([end_date])
+}
+
+model BudgetPeriodSubscription {
+  subscription_id  String @db.Uuid
+  budget_period_id String @db.Uuid
+
+  subscription  Subscription @relation(fields: [subscription_id], references: [id], onDelete: Cascade)
+  budget_period BudgetPeriod @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
+
+  @@id([subscription_id, budget_period_id])
+  @@index([subscription_id])
+  @@index([budget_period_id])
+}
+
+model Income {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String
+  category         String
+  amount           Decimal  @db.Decimal(15, 2)
+  paid_date        DateTime
+  budget_period_id String   @db.Uuid
+
+  // relations
+  budget_period BudgetPeriod @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
+
+  @@index([budget_period_id])
+  @@index([budget_period_id, category])
+  @@index([category])
+}
+
+model Expense {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String
+  category         String
+  amount           Decimal   @db.Decimal(15, 2)
+  paid_date        DateTime?
+  budget_period_id String    @db.Uuid
+
+  // relations
+  budget_period BudgetPeriod @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
+
+  @@index([budget_period_id])
+  @@index([budget_period_id, category])
+  @@index([category])
 }

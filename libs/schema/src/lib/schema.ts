@@ -3,9 +3,129 @@ import { Schema as FileSchema } from '@app/file/schema';
 import { App, Controller, HttpMethod, Route } from '@fy-tools/rpc-server';
 import { type } from 'arktype';
 
+import { DateType } from './utils.js';
+
+const SubscriptionFrequencyType = type(
+  '"daily" | "bi-weekly" | "monthly" | "monthly" | "quarterly" | "semi-annual" | "annually"'
+);
+
+const SubscriptionType = type({
+  id: 'string',
+  name: 'string',
+  'logo?': 'string',
+  amount: 'number',
+  frequency: SubscriptionFrequencyType,
+  start_date: DateType,
+  next_date: DateType,
+  category: 'string',
+});
+
+const BudgetPeriodType = type({
+  id: 'string',
+  start_date: DateType,
+  end_date: DateType,
+  name: 'string',
+});
+
+const IncomeType = type({
+  id: 'string',
+  name: 'string',
+  category: 'string',
+  amount: 'number',
+  paid_date: DateType,
+  budget_period: 'string',
+});
+
+const ExpenseType = type({
+  id: 'string',
+  name: 'string',
+  category: 'string',
+  amount: 'number',
+  'paid_date?': DateType,
+  budget_period: 'string',
+});
+
 export const Schema = new App()
   .controller(AuthSchema)
   .controller(FileSchema)
+  .controller(
+    new Controller('subscriptions')
+      .route(
+        new Route('', HttpMethod.POST).body(
+          SubscriptionType.omit('next_date', 'id')
+        )
+      )
+      .route(new Route('', HttpMethod.PATCH).body(SubscriptionType))
+      .route(
+        new Route('', HttpMethod.GET)
+          .query(
+            type({
+              'category?': 'string',
+              'frequency?': SubscriptionFrequencyType,
+            })
+          )
+          .response(type({ data: SubscriptionType.array() }))
+      )
+      .route(
+        new Route(':subscription_id', HttpMethod.DELETE).params(
+          type({ subscription_id: 'string' })
+        )
+      )
+  )
+  .controller(
+    new Controller('budget-period')
+      .route(
+        new Route('', HttpMethod.POST).body(
+          BudgetPeriodType.omit('id').merge({ 'with_subscriptions?': 'boolean' })
+        )
+      )
+      .route(
+        new Route('', HttpMethod.GET).response(
+          type({ data: BudgetPeriodType.array() })
+        )
+      )
+      .route(
+        new Route(':budget_period_id', HttpMethod.GET).response(
+          type({
+            data: BudgetPeriodType.merge({
+              income: IncomeType.array(),
+              expenses: ExpenseType.array(),
+              subscriptions: SubscriptionType.array(),
+            }),
+          })
+        )
+      )
+      .route(
+        new Route(':budget_period_id', HttpMethod.DELETE).params(
+          type({ budget_period_id: 'string' })
+        )
+      )
+      .route(
+        new Route('history', HttpMethod.GET)
+          .query(type({ start_date: DateType, end_date: DateType }))
+          .response(type({ data: BudgetPeriodType.array() }))
+      )
+  )
+  .controller(
+    new Controller('income')
+      .route(new Route('', HttpMethod.POST).body(IncomeType.omit('id')))
+      .route(new Route('', HttpMethod.PATCH).body(IncomeType))
+      .route(
+        new Route(':income_id', HttpMethod.DELETE).params(
+          type({ income_id: 'string' })
+        )
+      )
+  )
+  .controller(
+    new Controller('expense')
+      .route(new Route('', HttpMethod.POST).body(ExpenseType.omit('id')))
+      .route(new Route('', HttpMethod.PATCH).body(ExpenseType))
+      .route(
+        new Route(':expense_id', HttpMethod.DELETE).params(
+          type({ expense_id: 'string' })
+        )
+      )
+  )
   .controller(
     new Controller('auth/custom')
       .route(
