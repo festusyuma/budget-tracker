@@ -14,6 +14,7 @@ export class BudgetPeriodRepo {
       .insertInto('BudgetPeriod')
       .values(data)
       .returningAll()
+      .onConflict((cb) => cb.columns(['start_date', 'end_date']).doNothing())
       .executeTakeFirstOrThrow();
   }
 

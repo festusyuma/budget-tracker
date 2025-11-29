@@ -51,7 +51,7 @@ model BudgetPeriod {
   incomes  Income[]
   expenses Expense[]
 
-  @@index([start_date, end_date])
+  @@unique([start_date, end_date])
   @@index([start_date])
   @@index([end_date])
 }
@@ -91,6 +91,7 @@ model Expense {
   budget_period BudgetPeriod  @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
   subscription  Subscription? @relation(fields: [subscription_id], references: [id], onDelete: Cascade)
 
+  @@unique([subscription_id, due_date])
   @@index([budget_period_id])
   @@index([budget_period_id, category])
   @@index([budget_period_id, receipt_url])
