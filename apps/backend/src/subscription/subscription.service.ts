@@ -1,8 +1,13 @@
-import { Body } from '@fy-tools/rpc-server';
+import { Body, Params, Query } from '@fy-tools/rpc-server';
 import { Injectable } from '@nestjs/common';
 
 import { SubscriptionRepo } from './subscription.repo';
-import { createSubscription } from './types';
+import {
+  createSubscription,
+  deleteSubscription,
+  getSubscriptions,
+  updateSubscription,
+} from './types';
 
 @Injectable()
 export class SubscriptionService {
@@ -17,5 +22,23 @@ export class SubscriptionService {
         amount: payload.amount.toString(),
       })
     );
+  }
+
+  async update(payload: Body<updateSubscription>) {
+    await this.repo.updateById(payload.id, {
+      ...payload,
+      amount: payload.amount.toString(),
+    });
+  }
+
+  async list(query: Query<getSubscriptions>) {
+    return this.repo.list({
+      category: query.category,
+      frequency: query.frequency,
+    });
+  }
+
+  async remove(params: Params<deleteSubscription>) {
+    await this.repo.deleteById(params.subscription_id);
   }
 }

@@ -76,7 +76,9 @@ export const Schema = new App()
     new Controller('budget-period')
       .route(
         new Route('', HttpMethod.POST).body(
-          BudgetPeriodType.omit('id').merge({ 'with_subscriptions?': 'boolean' })
+          BudgetPeriodType.omit('id').merge({
+            'with_subscriptions?': 'boolean',
+          })
         )
       )
       .route(
@@ -85,15 +87,17 @@ export const Schema = new App()
         )
       )
       .route(
-        new Route(':budget_period_id', HttpMethod.GET).response(
-          type({
-            data: BudgetPeriodType.merge({
-              income: IncomeType.array(),
-              expenses: ExpenseType.array(),
-              subscriptions: SubscriptionType.array(),
-            }),
-          })
-        )
+        new Route(':budget_period_id', HttpMethod.GET)
+          .params(type({ budget_period_id: 'string' }))
+          .response(
+            type({
+              data: BudgetPeriodType.merge({
+                income: IncomeType.array(),
+                expenses: ExpenseType.array(),
+                subscriptions: SubscriptionType.array(),
+              }),
+            })
+          )
       )
       .route(
         new Route(':budget_period_id', HttpMethod.DELETE).params(
