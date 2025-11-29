@@ -5,6 +5,7 @@ import { Global, Module } from '@nestjs/common';
 
 import { EnvModule } from './env.module';
 import { EnvService } from './env.service';
+import { ModelService } from './model.service';
 // import { SnsService } from './sns.service';
 
 @Global()
@@ -30,7 +31,7 @@ import { EnvService } from './env.service';
     //   },
     // }),
   ],
-  // providers: [SnsService],
-  exports: [EnvModule],
+  providers: [ModelService],
+  exports: [EnvModule, ModelService],
 })
 export class UtilModule {}

@@ -2,8 +2,7 @@ import { Body, Params, Query } from '@fy-tools/rpc-server';
 import { HttpException, Injectable } from '@nestjs/common';
 import { HttpStatusCode } from 'axios';
 
-import { ExpenseRepo } from '../expense/expense.repo';
-import { extractExpensesFromReceipt } from '../expense/receipt.parser';
+import { ExpenseService } from '../expense/expense.service';
 import { BudgetPeriodRepo } from './budget-period.repo';
 import {
   createBudgetPeriod,
@@ -17,7 +16,7 @@ import {
 export class BudgetPeriodService {
   constructor(
     private repo: BudgetPeriodRepo,
-    private expenseRepo: ExpenseRepo
+    private expenseService: ExpenseService
   ) {}
 
   async create(payload: Body<createBudgetPeriod>) {
@@ -31,16 +30,14 @@ export class BudgetPeriodService {
       });
 
       if (subs.length) {
-        await this.expenseRepo.create(
+        await this.expenseService.create(
           subs.map((s) => ({
             name: s.name,
             category: s.category,
-            amount: s.amount,
+            amount: Number(s.amount),
             budget_period_id: created.id,
             subscription_id: s.id,
             due_date: s.next_date,
-            paid_date: null,
-            receipt_url: null,
           }))
         );
       }
@@ -86,17 +83,25 @@ export class BudgetPeriodService {
     params: Params<createBudgetPeriodReceipt>,
     payload: Body<createBudgetPeriodReceipt>
   ) {
-    const parsed = await extractExpensesFromReceipt(payload.receipt_url);
-    if (!parsed.length) return;
+    const parsed = await this.expenseService.extractExpensesFromReceipt(
+      payload.receipt_url
+    );
 
-    await this.expenseRepo.create(
+    if (!parsed.length) {
+      throw new HttpException(
+        'unable to extract any expense',
+        HttpStatusCode.BadRequest
+      );
+    }
+
+    await this.expenseService.create(
       parsed.map((e) => ({
         name: e.name,
         category: e.category ?? 'uncategorized',
-        amount: e.amount.toString(),
+        amount: e.amount,
         budget_period_id: params.budget_period_id,
-        due_date: e.paid_date ?? null,
-        paid_date: e.paid_date ?? null,
+        due_date: e.paid_date,
+        paid_date: e.paid_date,
         receipt_url: payload.receipt_url,
       }))
     );
