@@ -1,6 +1,5 @@
 import { Body, Params, Query } from '@fy-tools/rpc-server';
-import { HttpException, Injectable } from '@nestjs/common';
-import { HttpStatusCode } from 'axios';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 
 import { ExpenseService } from '../expense/expense.service';
 import { BudgetPeriodRepo } from './budget-period.repo';
@@ -62,7 +61,7 @@ export class BudgetPeriodService {
     if (!budgetPeriod) {
       throw new HttpException(
         'invalid budget period id',
-        HttpStatusCode.BadRequest
+        HttpStatus.BAD_REQUEST
       );
     }
 
@@ -90,7 +89,7 @@ export class BudgetPeriodService {
     if (!parsed.length) {
       throw new HttpException(
         'unable to extract any expense',
-        HttpStatusCode.BadRequest
+        HttpStatus.BAD_REQUEST
       );
     }
 

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Insertable } from 'kysely';
+import { jsonObjectFrom } from 'kysely/helpers/postgres';
 import { DateTime } from 'luxon';
 
 import { DbService } from '../db/db.service';
@@ -62,11 +63,12 @@ export class BudgetPeriodRepo {
       .where('e.budget_period_id', '=', id)
       .orderBy('e.paid_date', 'desc')
       .select((sb) => [
-        sb
-          .selectFrom('Subscription as s')
-          .select(['s.frequency', 's.logo', 's.id'])
-          .whereRef('s.id', '=', 'e.subscription_id')
-          .as('subscription'),
+        jsonObjectFrom(
+          sb
+            .selectFrom('Subscription as s')
+            .select(['s.frequency', 's.logo', 's.id'])
+            .whereRef('s.id', '=', 'e.subscription_id')
+        ).as('subscription'),
       ])
       .execute();
   }

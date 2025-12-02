@@ -14,8 +14,8 @@ export class DynamoService extends DynamoDBDocument {
   createItem(payload: {
     key: string;
     mimeType: string;
-    size: number;
-    transcode: boolean;
+    size?: number;
+    transcode?: boolean;
     uploadId: string;
   }) {
     return this.put({
@@ -23,7 +23,7 @@ export class DynamoService extends DynamoDBDocument {
       Item: {
         key: payload.key,
         mimeType: payload.mimeType,
-        size: payload.size.toString(),
+        size: payload.size?.toString(),
         transcode: payload.transcode,
         status: FileStatus.UPLOADING,
         uploadId: payload.uploadId,

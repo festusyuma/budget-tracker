@@ -1,6 +1,13 @@
 import { Controller, HttpMethod, Route } from '@fy-tools/rpc-server';
 import { type } from 'arktype';
 
+const UrlType = type('string.url.parse').to('string');
+
+const BooleanType = type('"true" | "false" | boolean').pipe(
+  (i) => (typeof i === 'string' ? i === 'true' : i),
+  type('boolean')
+);
+
 export const Schema = new Controller('file')
   .route(
     new Route('init_upload', HttpMethod.POST)
@@ -8,10 +15,10 @@ export const Schema = new Controller('file')
         type({
           name: 'string',
           mimetype: 'string',
-          transcode: 'boolean',
-          size: 'number',
           access: "'public' | 'private' | 'public'",
-          multipart: 'boolean',
+          'transcode?': BooleanType,
+          'size?': 'number',
+          'multipart?': BooleanType,
         })
       )
       .response(
@@ -21,13 +28,13 @@ export const Schema = new Controller('file')
             key: 'string',
             uploadId: 'string',
             chunkSize: 'number',
-            url: 'string.url',
+            url: UrlType,
             uploadUrls: type('string').array(),
           }),
           type({
             type: '"single"',
             key: 'string',
-            url: 'string.url',
+            url: UrlType,
             uploadUrl: 'string',
           })
         )

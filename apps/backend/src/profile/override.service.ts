@@ -30,6 +30,7 @@ export class OverrideService extends AuthService {
     const res = await fn({
       username: payload.username,
       password: payload.password,
+      attributes: { email: payload.username },
     });
 
     if (res.created) {

@@ -2,7 +2,7 @@ import * as path from 'node:path';
 
 import { HeadObjectCommand, UploadPartCommandOutput } from '@aws-sdk/client-s3';
 import { Body } from '@fy-tools/rpc-server';
-import { HttpException, Inject, Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common';
 
 import { ExtensionToMimeType, MimeTypeToExtension } from '../constants';
 import { type FileModuleProps, MODULE_OPTIONS_TOKEN } from '../file.definition';
@@ -59,12 +59,12 @@ export class FileService {
       parts: chunks.map((c, i) => ({ PartNumber: i + 1, ETag: c.ETag ?? '' })),
     });
 
-    return { url: await this.getFileUrl(key) };
+    return { url: await this.getFileUrl(key, payload.access) };
   }
 
   async initClientSingleUpload(payload: Body<initUploadRoute>) {
     const key = this.getKey(payload.name, payload.mimetype, payload.access);
-    const fileUrl = await this.getFileUrl(key);
+    const fileUrl = await this.getFileUrl(key, payload.access);
     const uploadUrl = await this.s3.getSignedUploadUrl(key);
 
     return {
@@ -80,7 +80,14 @@ export class FileService {
       payload
     );
 
-    const fileUrl = await this.getFileUrl(key);
+    if (!payload.size) {
+      throw new HttpException(
+        'size is required for multipart upload',
+        HttpStatus.BAD_REQUEST
+      );
+    }
+
+    const fileUrl = await this.getFileUrl(key, payload.access);
     const chunks = Math.ceil(payload.size / chunkSize);
     const uploadUrls: Promise<string>[] = [];
 
@@ -125,8 +132,10 @@ export class FileService {
     return true;
   }
 
-  async getFileUrl(key: string) {
-    return this.s3.getSignedUrl(key);
+  async getFileUrl(key: string, access: 'public' | 'private') {
+    return access === 'public'
+      ? path.join(this.config.storageDomain, key)
+      : this.s3.getSignedUrl(key);
   }
 
   async getObjectDetails(key: string) {

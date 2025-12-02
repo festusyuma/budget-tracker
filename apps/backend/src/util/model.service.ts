@@ -13,17 +13,27 @@ export class ModelService {
     });
   }
 
-  async generateJson<T>(content: string, sample: T) {
+  async generateJson<T>(content: string, files?: string[], sample?: T) {
     const res = await this.ai.models.generateContent({
-      model: 'gemini-3-pro-preview',
-      contents: `
-        ${content}\n
-        **Expected JSON Output Format (example - provide a complete valid JSON object):**
+      model: 'gemini-2.5-flash-lite',
+      contents: [
+        `
+        ${content}\n\n
 
-        \`\`\`json
-        ${JSON.stringify(sample, null, 2)}
-        \`\`\`
+        ${
+          sample
+            ? `
+                **Expected JSON Output Format (example - provide a complete valid JSON object):**
+
+                \`\`\`json
+                ${JSON.stringify(sample, null, 2)}
+                \`\`\`
+              `
+            : ''
+        }
       `,
+        ...(files?.map((f) => ({ fileData: { fileUri: f } })) ?? []),
+      ],
     });
 
     Logger.log(JSON.stringify({ res }, null, 2));

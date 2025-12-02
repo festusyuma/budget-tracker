@@ -9,6 +9,8 @@ export const SubscriptionFrequencyType = type(
   '"daily" | "bi-weekly" | "monthly" | "monthly" | "quarterly" | "semi-annual" | "annually"'
 );
 
+export type SubscriptionFrequencyType = typeof SubscriptionFrequencyType.infer;
+
 export const SubscriptionType = type({
   id: 'string',
   name: 'string',
@@ -20,12 +22,16 @@ export const SubscriptionType = type({
   'logo?': 'string',
 });
 
+export type SubscriptionType = typeof SubscriptionType.infer;
+
 export const BudgetPeriodType = type({
   id: 'string',
   start_date: DateType,
   end_date: DateType,
   name: 'string',
 });
+
+export type BudgetPeriodType = typeof BudgetPeriodType.infer;
 
 export const IncomeType = type({
   id: 'string',
@@ -35,6 +41,8 @@ export const IncomeType = type({
   paid_date: DateType,
   budget_period_id: 'string',
 });
+
+export type IncomeType = typeof IncomeType.infer;
 
 export const ExpenseType = type({
   id: 'string',
@@ -47,6 +55,8 @@ export const ExpenseType = type({
   'paid_date?': DateType,
   'subscription?:': SubscriptionType,
 });
+
+export type ExpenseType = typeof ExpenseType.infer;
 
 export const Schema = new App()
   .controller(AuthSchema)
@@ -115,7 +125,7 @@ export const Schema = new App()
       .route(
         new Route(':budget_period_id/receipt', HttpMethod.POST)
           .params(type({ budget_period_id: 'string' }))
-          .body(type({ receipt_url: UrlType }))
+          .body(type({ receipt_url: 'string.url' }))
           .authorized()
       )
       .route(

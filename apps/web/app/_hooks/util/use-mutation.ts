@@ -18,7 +18,6 @@ export function useMutation<
 >(
   keys: Key,
   apiMethod: T,
-  options?: InferOptions<T['Infer']>,
   config?: SWRMutationConfiguration<Response, AppError> & {
     /**
      * Default error message if none was sent from the server
@@ -28,7 +27,8 @@ export function useMutation<
      * success message if none was sent from the server
      * */
     successMessage?: string;
-  }
+  },
+  options?: InferOptions<T['Infer']>
 ) {
   return useSWRMutation<Response, AppError, Key, Payload>(
     keys,

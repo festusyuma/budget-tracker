@@ -17,8 +17,8 @@ export function useFetcher<
   keys: Key,
   getMethod: T,
   args: Payload,
-  options?: InferOptions<T['Infer']>,
-  config?: SWRConfiguration<Response, AppError>
+  config?: SWRConfiguration<Response, AppError>,
+  options?: InferOptions<T['Infer']>
 ) {
   return useSWR<Response, AppError>(
     keys,

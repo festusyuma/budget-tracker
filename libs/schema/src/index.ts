@@ -6,4 +6,4 @@ export {
   SubscriptionFrequencyType,
   SubscriptionType,
 } from './lib/schema.js';
-export { BooleanType, PaginationType } from './lib/utils.js';
+export { BooleanType, DateType, PaginationType, UrlType } from './lib/utils.js';

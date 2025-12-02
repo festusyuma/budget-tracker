@@ -37,7 +37,7 @@ export class ExpenseService {
     receiptUrl: string
   ): Promise<ParsedReceiptExpense[]> {
     const prompt = `
-    You are a expert in parsing receipts and invoices. Your task is to read content of this url ${receiptUrl} and extract list of items format it as a JSON array of \`ParsedReceiptExpense\` objects.
+    You are a expert in parsing receipts and invoices. Your task is to read content of the attached image and extract list of items format it as a JSON array of \`ParsedReceiptExpense\` objects.
 
     Here is the TypeScript definition for \`ParsedReceiptExpense\`:
 
@@ -67,13 +67,17 @@ export class ExpenseService {
     \`\`\`
     `;
 
-    return this.model.generateJson<ParsedReceiptExpense[]>(prompt, [
-      {
-        name: 'Meat pie',
-        amount: 10,
-        category: 'food',
-        paid_date: new Date(),
-      },
-    ]);
+    return this.model.generateJson<ParsedReceiptExpense[]>(
+      prompt,
+      [receiptUrl],
+      [
+        {
+          name: 'Meat pie',
+          amount: 10,
+          category: 'food',
+          paid_date: new Date(),
+        },
+      ]
+    );
   }
 }
