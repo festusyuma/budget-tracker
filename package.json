@@ -8,7 +8,40 @@
     "build:all": "concurrently 'nx run-many -t build --parallel' 'npm run build:backend-events'",
     "deploy": "npx cdk deploy"
   },
-  "nx": {},
+  "nx": {
+    "targets": {
+      "build:all": {
+        "dependsOn": [
+          "@app/backend:build",
+          "@app/web:build",
+          "@app/backend:build:events"
+        ],
+        "executor": "nx:noop"
+      },
+      "clean-build": {
+        "dependsOn": [
+          "build:all"
+        ],
+        "executor": "nx:run-commands",
+        "cache": true,
+        "inputs": [
+          "{workspaceRoot}/apps/backend/dist/app/package.json",
+          "{workspaceRoot}/apps/backend/dist/events/package.json"
+        ],
+        "outputs": [
+          "{workspaceRoot}/apps/backend/dist/app/bun.lock",
+          "{workspaceRoot}/apps/backend/dist/events/bun.lock"
+        ],
+        "options": {
+          "commands": [
+            "cd apps/backend/dist/app/ && bun i --lockfile-only --production",
+            "cd apps/backend/dist/events/ && bun i --lockfile-only --production"
+          ],
+          "parallel": true
+        }
+      }
+    }
+  },
   "private": true,
   "dependencies": {
     "@aws-sdk/client-s3": "^3.821.0",
@@ -17,9 +50,9 @@
     "@aws-sdk/cloudfront-signer": "^3.821.0",
     "@aws-sdk/lib-dynamodb": "^3.821.0",
     "@aws-sdk/s3-request-presigner": "^3.821.0",
-    "@fy-tools/rpc-client": "^0.0.118",
-    "@fy-tools/rpc-server": "^0.0.118",
-    "@fy-tools/rpc-server-nestjs": "^0.0.118",
+    "@fy-tools/rpc-client": "0.0.119-alpha.102",
+    "@fy-tools/rpc-server": "0.0.119-alpha.102",
+    "@fy-tools/rpc-server-nestjs": "0.0.119-alpha.102",
     "@google/genai": "^1.30.0",
     "@nestjs/cache-manager": "3.0.1",
     "@nestjs/common": "11.1.0",
@@ -57,15 +90,15 @@
     "@nestjs/schematics": "11.0.5",
     "@nestjs/testing": "11.0.11",
     "@next/eslint-plugin-next": "^15.2.4",
-    "@nx/esbuild": "22.1.1",
-    "@nx/eslint": "22.1.1",
-    "@nx/eslint-plugin": "22.1.1",
-    "@nx/js": "22.1.1",
-    "@nx/nest": "22.1.1",
-    "@nx/next": "22.1.1",
-    "@nx/node": "22.1.1",
-    "@nx/web": "22.1.1",
-    "@nx/webpack": "22.1.1",
+    "@nx/esbuild": "22.3.3",
+    "@nx/eslint": "22.3.3",
+    "@nx/eslint-plugin": "22.3.3",
+    "@nx/js": "22.3.3",
+    "@nx/nest": "22.3.3",
+    "@nx/next": "22.3.3",
+    "@nx/node": "22.3.3",
+    "@nx/web": "22.3.3",
+    "@nx/webpack": "22.3.3",
     "@swc-node/register": "~1.9.1",
     "@swc/cli": "0.6.0",
     "@swc/core": "~1.5.7",
@@ -96,7 +129,7 @@
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "jsonc-eslint-parser": "^2.1.0",
     "nest-commander": "^3.17.0",
-    "nx": "22.1.1",
+    "nx": "22.3.3",
     "postcss": "8.4.38",
     "prettier": "^2.6.2",
     "prisma": "^6.5.0",
