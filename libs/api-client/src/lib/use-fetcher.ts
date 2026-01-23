@@ -1,4 +1,3 @@
-import type { ClientApiFunction } from '@app/api-client';
 import type {
   ApiRouteFunction,
   InferOptions,
@@ -7,6 +6,8 @@ import type {
 } from '@fy-tools/rpc-client';
 import { AxiosError, AxiosResponse } from 'axios';
 import useSWR, { type Key, type SWRConfiguration } from 'swr';
+
+import { ClientApiFunction } from './types';
 
 export function useFetcher<
   T extends ClientApiFunction & { $infer: ApiRouteFunction; $error: Error },

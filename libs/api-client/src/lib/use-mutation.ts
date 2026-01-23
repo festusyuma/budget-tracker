@@ -1,4 +1,3 @@
-import type { ClientApiFunction } from '@app/api-client';
 import type {
   ApiRouteFunction,
   InferOptions,
@@ -9,6 +8,8 @@ import { AxiosError, type AxiosResponse } from 'axios';
 import toast from 'react-hot-toast';
 import type { Key } from 'swr';
 import useSWRMutation, { type SWRMutationConfiguration } from 'swr/mutation';
+
+import { ClientApiFunction } from './types';
 
 export function useMutation<
   T extends ClientApiFunction & { $infer: ApiRouteFunction; $error: Error },

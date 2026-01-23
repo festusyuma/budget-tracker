@@ -1,6 +1,6 @@
 'use server';
 
-import { createApiFactory } from '@app/api-client';
+import { createApiFactory } from '@app/api-client/server';
 import type { Schema } from '@app/schema';
 import { rpcClient } from '@fy-tools/rpc-client';
 import { redirect } from 'next/navigation';
@@ -48,6 +48,7 @@ const { createApi } = createApiFactory({
 export const login = createApi(client.auth.post_login, {
   tags: ['*'],
   authorized: false,
+  isMutation: true,
   async postRequest(res, payload) {
     if (res.nextStep === 'DONE') {
       await setAuthToken({ ...res.authToken, username: payload.body.username });

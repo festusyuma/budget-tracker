@@ -73,7 +73,7 @@ export function createApiFactory(factoryPayload: ClientFactoryPayload) {
         payload: InferPayload<TF>,
         options: InferOptions<TF> = {} as InferOptions<TF>
       ): Promise<ApiResponse<InferResponse<TF>>> {
-        const opt = await parseConfig({ tags, ...options });
+        const opt = await parseConfig({ tags, ..._options });
 
         if (_options?.isMutation) {
           for (const i in tags) revalidateTag(tags[i], {});

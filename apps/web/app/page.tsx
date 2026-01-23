@@ -1,12 +1,16 @@
 'use client';
 
+import { useMutation } from '@app/api-client/client';
+
 import { login } from '@/api/requests';
-import { useMutation } from '@/app/_hooks/util/use-mutation';
 
 export default function Index() {
-  const { trigger } = useMutation([], login, {
+  const { trigger } = useMutation(['*'], login, {
     onSuccess(data) {
       console.log(data.nextStep);
+    },
+    onError(e) {
+      console.error('err :: ', e);
     },
   });
 
