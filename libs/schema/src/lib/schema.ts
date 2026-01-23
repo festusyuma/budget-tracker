@@ -59,8 +59,8 @@ export const ExpenseType = type({
 export type ExpenseType = typeof ExpenseType.infer;
 
 export const Schema = new App()
-  .controller(AuthSchema)
-  .controller(FileSchema)
+  .app(AuthSchema)
+  .app(FileSchema)
   .controller(
     new Controller('subscriptions')
       .route(

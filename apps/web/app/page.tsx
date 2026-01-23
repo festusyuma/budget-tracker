@@ -2,7 +2,7 @@
 
 import { useMutation } from '@app/api-client/client';
 
-import { login } from '@/api/requests';
+import { login } from '@/api/auth.request';
 
 export default function Index() {
   const { trigger } = useMutation(['*'], login, {

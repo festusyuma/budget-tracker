@@ -1,20 +1,13 @@
 'use server';
 
 import { createApiFactory } from '@app/api-client/server';
-import type { Schema } from '@app/schema';
+import type { Schema } from '@app/auth/schema';
 import { rpcClient } from '@fy-tools/rpc-client';
 import { redirect } from 'next/navigation';
 
 import { getAuthToken, setAuthToken } from '@/api/util/auth';
 
-const client = rpcClient<Schema>({
-  baseURL: process.env.BACKEND_BASE_URL,
-  headers: { ORGANISATION_ID: 'nestle' },
-});
-
-export type client = typeof client;
-
-async function refreshToken() {
+export async function refreshToken() {
   const token = await getAuthToken();
   let accessToken = token.access;
 
@@ -39,31 +32,19 @@ async function refreshToken() {
   if (!accessToken) redirect('/');
 }
 
+const client = rpcClient<Schema>({ baseURL: process.env.BACKEND_BASE_URL });
+
 const { createApi } = createApiFactory({
   getAccessToken: async () => (await getAuthToken()).access,
   onAuthorized: () => redirect('/'),
   refreshToken,
 });
 
-export const login = createApi(client.auth.post_login, {
-  tags: ['*'],
-  authorized: false,
-  isMutation: true,
-  async postRequest(res, payload) {
-    if (res.nextStep === 'DONE') {
-      await setAuthToken({ ...res.authToken, username: payload.body.username });
-      redirect('/dashboard');
-    }
-  },
-});
+export const login = createApi(client.auth.post_login);
+export type login = typeof changePassword.$infer;
 
-export type login = typeof login.$infer;
+export const changePassword = createApi(client.auth.patch_change__password);
+export type changePassword = typeof changePassword.$infer;
 
 export const validateToken = createApi(client.auth.get_validate__token);
-export type validateToken = typeof validateToken;
-
-export const initFileUpload = createApi(client.file.post_init_upload);
-export type initFileUpload = typeof initFileUpload.$infer;
-
-export const completeFileUpload = createApi(client.file.patch_complete_upload);
-export type completeFileUpload = typeof completeFileUpload.$infer;
+export type validateToken = typeof validateToken.$infer;

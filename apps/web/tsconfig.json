@@ -53,7 +53,10 @@
   ],
   "references": [
     {
-      "path": "../../libs/schema"
+      "path": "../../services/file"
+    },
+    {
+      "path": "../../services/auth"
     },
     {
       "path": "../../libs/api-client"

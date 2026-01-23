@@ -4,7 +4,7 @@ import { PropsWithChildren, useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
-import { completeFileUpload, initFileUpload } from '@/api/requests';
+import { completeFileUpload, initFileUpload } from '@/api/file.request';
 
 import { UploadContext } from './context';
 import { FileData } from './types';
