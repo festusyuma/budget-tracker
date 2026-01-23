@@ -54,6 +54,9 @@
   "references": [
     {
       "path": "../../libs/schema"
+    },
+    {
+      "path": "../../libs/api-client"
     }
   ]
 }

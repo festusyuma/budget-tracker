@@ -42,7 +42,7 @@
           "watchDepsName": "watch-deps"
         }
       },
-      "include": []
+      "include": ["libs/api-client/*"]
     },
     {
       "plugin": "@nx/js/typescript",

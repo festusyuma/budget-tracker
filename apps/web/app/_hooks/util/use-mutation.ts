@@ -1,3 +1,4 @@
+import type { ClientApiFunction } from '@app/api-client';
 import type {
   ApiRouteFunction,
   InferOptions,
@@ -9,16 +10,14 @@ import toast from 'react-hot-toast';
 import type { Key } from 'swr';
 import useSWRMutation, { type SWRMutationConfiguration } from 'swr/mutation';
 
-import { AppError, ClientApiFunction } from '@/app/_api/create-api';
-
 export function useMutation<
-  T extends ClientApiFunction & { Infer: ApiRouteFunction },
-  Payload extends InferPayload<T['Infer']>,
-  Response extends InferResponse<T['Infer']>
+  T extends ClientApiFunction & { $infer: ApiRouteFunction; $error: Error },
+  Payload extends InferPayload<T['$infer']>,
+  Response extends InferResponse<T['$infer']>
 >(
   keys: Key,
   apiMethod: T,
-  config?: SWRMutationConfiguration<Response, AppError> & {
+  config?: SWRMutationConfiguration<Response, T['$error']> & {
     /**
      * Default error message if none was sent from the server
      * */
@@ -28,9 +27,9 @@ export function useMutation<
      * */
     successMessage?: string;
   },
-  options?: InferOptions<T['Infer']>
+  options?: InferOptions<T['$infer']>
 ) {
-  return useSWRMutation<Response, AppError, Key, Payload>(
+  return useSWRMutation<Response, T['$error'], Key, Payload>(
     keys,
     async (_key: Key, { arg }: { arg: Payload }) => {
       const res = (await apiMethod(arg, options)) as Response;
@@ -49,15 +48,20 @@ export function useMutation<
     {
       throwOnError: false,
       onError(err) {
-        if (err.response.status !== 400) {
+        if (!(err instanceof AxiosError)) {
+          if (config?.errorMessage) toast.error(config.errorMessage);
+          return;
+        }
+
+        if (err.response?.status !== 400) {
           return toast.error(
-            err.response.data.message ??
+            err.response?.data.message ??
               config?.errorMessage ??
               'unknown api error'
           );
         }
 
-        return err.response.data.message.map((i) => toast.error(i));
+        return err.response.data.message.map((i: string) => toast.error(i));
       },
       ...(config ?? {}),
     }

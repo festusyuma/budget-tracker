@@ -1,3 +1,4 @@
+import type { ClientApiFunction } from '@app/api-client';
 import type {
   ApiRouteFunction,
   InferOptions,
@@ -7,20 +8,18 @@ import type {
 import { AxiosError, AxiosResponse } from 'axios';
 import useSWR, { type Key, type SWRConfiguration } from 'swr';
 
-import { AppError, ClientApiFunction } from '@/api/create-api';
-
 export function useFetcher<
-  T extends ClientApiFunction & { Infer: ApiRouteFunction },
-  Payload extends InferPayload<T['Infer']>,
-  Response extends InferResponse<T['Infer']>
+  T extends ClientApiFunction & { $infer: ApiRouteFunction; $error: Error },
+  Payload extends InferPayload<T['$infer']>,
+  Response extends InferResponse<T['$infer']>
 >(
   keys: Key,
   getMethod: T,
   args: Payload,
-  config?: SWRConfiguration<Response, AppError>,
-  options?: InferOptions<T['Infer']>
+  options?: InferOptions<T['$infer']>,
+  config?: SWRConfiguration<Response, T['$error']>
 ) {
-  return useSWR<Response, AppError>(
+  return useSWR<Response, T['$error']>(
     keys,
     async () => {
       const res = (await getMethod(args, options)) as Response;

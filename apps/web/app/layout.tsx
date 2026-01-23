@@ -1,4 +1,6 @@
+// @ts-expect-error file not found
 import './global.css';
+// @ts-expect-error file not found
 import 'react-datepicker/dist/react-datepicker.css';
 
 import { PropsWithChildren } from 'react';

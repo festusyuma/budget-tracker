@@ -1,6 +1,5 @@
+import { ApiResponse } from '@app/api-client';
 import type { ReactNode } from 'react';
-
-import { ApiResponse } from '@/api/create-api';
 
 export type TableHeadingProp = ReadonlyArray<{
   title: string;
