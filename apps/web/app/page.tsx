@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation } from '@app/api-client/client';
+import { useMutation } from '@fy-tools/rpc-client-nextjs/client';
 
 import { login } from '@/api/auth.request';
 

@@ -1,4 +1,4 @@
-import { ApiResponse } from '@app/api-client';
+import { ApiResponse } from '@fy-tools/rpc-client-nextjs';
 import type { ReactNode } from 'react';
 
 export type TableHeadingProp = ReadonlyArray<{

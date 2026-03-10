@@ -1,8 +1,8 @@
 'use server';
 
-import { createApiFactory } from '@app/api-client/server';
 import type { Schema } from '@app/file/schema';
-import { rpcClient } from '@fy-tools/rpc-client';
+import { InferError, rpcClient } from '@fy-tools/rpc-client';
+import { createApiFactory } from '@fy-tools/rpc-client-nextjs/server';
 import { redirect } from 'next/navigation';
 
 import { refreshToken } from './auth.request';
@@ -12,7 +12,7 @@ const client = rpcClient<Schema>({
   baseURL: process.env.BACKEND_BASE_URL,
 });
 
-const apiFactory = createApiFactory({
+const apiFactory = createApiFactory<InferError<Schema>>({
   getAccessToken: async () => (await getAuthToken()).access,
   onAuthorized: () => redirect('/'),
   refreshToken,

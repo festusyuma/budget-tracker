@@ -3,16 +3,14 @@ import {
   SendEmailCommandInput,
   SESClient,
 } from '@aws-sdk/client-ses';
-import { HttpException, Inject, Injectable } from '@nestjs/common';
+import { HttpException, Injectable } from '@nestjs/common';
 
-import { MODULE_OPTIONS_TOKEN } from '../email.definition';
-import type { EmailBody, EmailModuleConfig } from '../types';
+import type { EmailBody } from '../types';
+import { EmailConfig } from '../util/email.config';
 
 @Injectable()
 export class EmailService extends SESClient {
-  constructor(
-    @Inject(MODULE_OPTIONS_TOKEN) private emailConfig: EmailModuleConfig
-  ) {
+  constructor(private emailConfig: EmailConfig) {
     super();
   }
 
@@ -25,12 +23,12 @@ export class EmailService extends SESClient {
     }
 
     const mailBody: SendEmailCommandInput = {
-      Source: template.from,
+      Source: params.from ?? template.from,
       Destination: { ToAddresses: params.to },
       Message: {
         Subject: {
           Charset,
-          Data: params.subject,
+          Data: params.subject ?? template.subject,
         },
         Body: {
           Html: {

@@ -7,8 +7,9 @@ export type SesConfiguration = {
 };
 
 export type EmailBody = {
-  to: string[];
   template: string;
+  to: string[];
+  from?: string;
   subject?: string;
   data?: Record<string, string>;
 };

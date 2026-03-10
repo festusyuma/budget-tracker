@@ -1,8 +1,8 @@
 'use server';
 
-import { createApiFactory } from '@app/api-client/server';
-import type { Schema } from '@app/auth/schema';
-import { rpcClient } from '@fy-tools/rpc-client';
+import type { Schema } from '@app/schema';
+import { type InferError, rpcClient } from '@fy-tools/rpc-client';
+import { createApiFactory } from '@fy-tools/rpc-client-nextjs/server';
 import { redirect } from 'next/navigation';
 
 import { getAuthToken, setAuthToken } from '@/api/util/auth';
@@ -34,14 +34,14 @@ export async function refreshToken() {
 
 const client = rpcClient<Schema>({ baseURL: process.env.BACKEND_BASE_URL });
 
-const { createApi } = createApiFactory({
+const { createApi } = createApiFactory<InferError<Schema>>({
   getAccessToken: async () => (await getAuthToken()).access,
   onAuthorized: () => redirect('/'),
   refreshToken,
 });
 
 export const login = createApi(client.auth.post_login);
-export type login = typeof changePassword.$infer;
+export type login = typeof login.$infer;
 
 export const changePassword = createApi(client.auth.patch_change__password);
 export type changePassword = typeof changePassword.$infer;

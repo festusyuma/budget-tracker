@@ -56,10 +56,7 @@
       "path": "../../services/file"
     },
     {
-      "path": "../../services/auth"
-    },
-    {
-      "path": "../../libs/api-client"
+      "path": "../../libs/schema"
     }
   ]
 }
