@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const cdk = require('aws-cdk-lib');
 const dynamo = require('aws-cdk-lib/aws-dynamodb');
+const ssm = require('aws-cdk-lib/aws-ssm');
 const { FullStackConstruct } = require('@fy-stack/fullstack-construct');
 const { AppType, AppGrant } = require('@fy-stack/types');
 const { STSClient, GetCallerIdentityCommand } = require('@aws-sdk/client-sts');
@@ -57,17 +58,8 @@ class AppStack extends cdk.Stack {
         },
         api: {
           type: AppType.IMAGE_APP,
-          output: './apps/backend',
-          buildParams: {
-            cmd: 'node main.js',
-            container: {
-              file: 'docker-files/api.Dockerfile',
-              image: {
-                file: 'docker-files/api.Dockerfile',
-                ...(cacheOption ?? {}),
-              },
-            },
-          },
+          reference: `${props.stackName}-api`,
+          buildParams: { cmd: 'node main.js' },
           attachment: { secret: true },
           grants: [
             AppGrant.EVENT,
@@ -86,6 +78,7 @@ class AppStack extends cdk.Stack {
       secret: {
         CACHE_TABLE_NAME: cacheTable.tableName,
         DATABASE_URL: process.env.DATABASE_URL,
+        GEMINI_KEY: process.env.GEMINI_KEY,
       },
       outputs: true,
     });
@@ -103,7 +96,7 @@ class AppStack extends cdk.Stack {
   const app = new cdk.App();
   const stackName = `${appName}-${environment}`;
 
-  new AppStack(app, stackName, {
+  new AppStack(app, 'infra', {
     env,
     stackName,
     ownerArn: res.Arn,

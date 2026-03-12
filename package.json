@@ -6,7 +6,8 @@
     "serve:web": "concurrently 'npx nx serve backend' 'npx nx dev web'",
     "build:backend-events": "npx nx build:events backend",
     "build:all": "concurrently 'nx run-many -t build --parallel' 'npm run build:backend-events'",
-    "deploy": "npx cdk deploy"
+    "deploy": "npx cdk deploy",
+    "deploy-app": "npx cdk deploy --app apps.infra.js"
   },
   "nx": {
     "targets": {
@@ -25,8 +26,9 @@
         "executor": "nx:run-commands",
         "cache": true,
         "inputs": [
-          "{workspaceRoot}/apps/backend/dist/app/package.json",
-          "{workspaceRoot}/apps/backend/dist/events/package.json"
+          "{workspaceRoot}/package.json",
+          "{workspaceRoot}/bun.lock",
+          "{workspaceRoot}/apps/backend/package.json"
         ],
         "outputs": [
           "{workspaceRoot}/apps/backend/dist/app/bun.lock",
@@ -85,9 +87,10 @@
     "@eslint/eslintrc": "^3.3.0",
     "@eslint/js": "^9.22.0",
     "@faker-js/faker": "^9.7.0",
-    "@fy-stack/cli": "^0.0.147-alpha.303",
-    "@fy-stack/fullstack-construct": "^0.0.147-alpha.303",
-    "@fy-stack/types": "^0.0.147-alpha.303",
+    "@fy-stack/cli": "^0.0.147-alpha.3064",
+    "@fy-stack/fullstack-construct": "^0.0.147-alpha.3064",
+    "@fy-stack/app-construct": "^0.0.147-alpha.3064",
+    "@fy-stack/types": "0.0.147-alpha.3064",
     "@nestjs/schematics": "11.0.9",
     "@nestjs/testing": "11.1.16",
     "@next/eslint-plugin-next": "^15.2.4",

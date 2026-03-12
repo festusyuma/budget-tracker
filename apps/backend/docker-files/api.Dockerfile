@@ -2,19 +2,14 @@ ARG FUNCTION_DIR="/var/task"
 
 FROM public.ecr.aws/awsguru/aws-lambda-adapter:0.8.4 AS aws-lambda-adapter
 
-# Set up the base image
-FROM public.ecr.aws/docker/library/node:22-bullseye AS build-image
+FROM oven/bun:1 AS build-image
 
-# Include global arg in this stage of the build
 ARG FUNCTION_DIR
-
 WORKDIR ${FUNCTION_DIR}
 
 # install dependencies
-COPY dist/app/package.json ./
-COPY dist/app/package-lock.json ./
-
-RUN npm i --omit=dev --loglevel verbose --no-audit
+COPY dist/app/package.json dist/app/bun.lock ./
+RUN bun install --frozen-lockfile --production
 
 # Copy the function code
 COPY dist/app/ .

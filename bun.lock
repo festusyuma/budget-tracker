@@ -46,9 +46,10 @@
         "@eslint/eslintrc": "^3.3.0",
         "@eslint/js": "^9.22.0",
         "@faker-js/faker": "^9.7.0",
-        "@fy-stack/cli": "^0.0.147-alpha.303",
-        "@fy-stack/fullstack-construct": "^0.0.147-alpha.303",
-        "@fy-stack/types": "^0.0.147-alpha.303",
+        "@fy-stack/app-construct": "^0.0.147-alpha.3064",
+        "@fy-stack/cli": "^0.0.147-alpha.3064",
+        "@fy-stack/fullstack-construct": "^0.0.147-alpha.3064",
+        "@fy-stack/types": "0.0.147-alpha.3064",
         "@nestjs/schematics": "11.0.9",
         "@nestjs/testing": "11.1.16",
         "@next/eslint-plugin-next": "^15.2.4",
@@ -722,27 +723,27 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.9", "", {}, "sha512-MDWhGtE+eHw5JW7lq4qhc5yRLS11ERl1c7Z6Xd0a58DozHES6EnNNwUWbMiG4J9Cgj053Bhk8zvlhFYKVhULwg=="],
 
-    "@fy-stack/apigateway-construct": ["@fy-stack/apigateway-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-EgxSbSyGwrNBtBXT19fQ15Uf8FR+TxkTgSC0mPy7QNejkjEcI/o1SReiuVtAytf55zN+IfvI9pTFHPjxFGqQHQ=="],
+    "@fy-stack/apigateway-construct": ["@fy-stack/apigateway-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-6yEQ5Mpdw0qo5EOzAGRy5WsJQhMGIwzIl+acBWtaGFaAyooW8P/sD3mgZ5DWUTpslu3z5MWS/Hz4ZjG5AUiLvg=="],
 
-    "@fy-stack/app-construct": ["@fy-stack/app-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0", "zod": "^3.24.1" } }, "sha512-8mRzX6WCv3lzoBXi2Z6LupjN3MWZ89wahdunvcTmb0hy/Uh4QxcRgXtMzzPxs5mo9jqgmnq0cBb4wYQ9PuMrPw=="],
+    "@fy-stack/app-construct": ["@fy-stack/app-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0", "zod": "^4.3.6" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "cdk-ecr-deployment": "^4.1.2", "constructs": "^10.4.4" } }, "sha512-k4ROKdhkujQJ3/f5mzFwRQ0jTpKk95ZXEn+jy502RPmj5OZJ6/umQCvECmFQ1cvHncWoOneLdVi4eWB//FieFg=="],
 
-    "@fy-stack/auth-construct": ["@fy-stack/auth-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-vr7gUEobbfTm+5g7VMIcOBMIkmWJPPdrB55WKX/hIChU8WAbQbdt3jCWRdd+yrCYiKWwb76CaINStqQfHfeMXw=="],
+    "@fy-stack/auth-construct": ["@fy-stack/auth-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-LdE6QLq69sR2e0G9yLJzrtU3FCVaB0evT01sOlqs1Z+oO/jLZQtGs7QdmYCc9HIpFHRYbcwcjXxI7Ykk8SarCQ=="],
 
-    "@fy-stack/cdn-construct": ["@fy-stack/cdn-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-nwfny1nQSTIb51oc09pZ2+NrQHLrxDRJDDzF+V6zM6sd4MYYAsgfdZWGRySDLRPOwP5h3d1rfEmaVCeiHUJZLg=="],
+    "@fy-stack/cdn-construct": ["@fy-stack/cdn-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-4vt8c/cGhrB0eGG65CNd/dD4aleBw5iAI5oWl+CGoXqKZERAon1+6Vv/YA2lUzgda0u+n31wt/Xvv930mVFmKg=="],
 
-    "@fy-stack/cli": ["@fy-stack/cli@0.0.147-alpha.303", "", { "dependencies": { "@aws-sdk/client-cloudfront": "^3.731.1", "@aws-sdk/client-iam": "^3.731.1", "@aws-sdk/client-ssm": "^3.731.1", "@aws-sdk/client-sts": "^3.731.1", "@inquirer/prompts": "^7.2.3", "commander": "^13.0.0", "tslib": "^2.3.0" }, "bin": { "fy-stack": "dist/index.js" } }, "sha512-UuNw3Q6l04U0QadtgCyfOEgXY481XLsDBbG7HBAyK1NYaVACf67ujo1+eR3bT36/k1IVzUAgP+Y5Rwf2/jWPHw=="],
+    "@fy-stack/cli": ["@fy-stack/cli@0.0.147-alpha.3064", "", { "dependencies": { "@aws-sdk/client-cloudfront": "^3.731.1", "@aws-sdk/client-iam": "^3.731.1", "@aws-sdk/client-ssm": "^3.731.1", "@aws-sdk/client-sts": "^3.731.1", "@inquirer/prompts": "^7.2.3", "commander": "^13.0.0", "tslib": "^2.3.0" }, "bin": { "fy-stack": "dist/index.js" } }, "sha512-JKSmJElmT8qe6QItJ6O+do/bPpvow9PBeAokb7RnRcPGiQTMfWCOUGbNJ1wbnRPpqWoKFTwhkqG9nPCnLDBxSg=="],
 
-    "@fy-stack/database-construct": ["@fy-stack/database-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-3DjN/Z0fSJfqeeznRV+dypx9mH9Pxhtw1eiMwQs+QzSbw5rZKJyH1g4SZk/REXCtPuUkJuZ2NL2SPsCgPV/wNQ=="],
+    "@fy-stack/database-construct": ["@fy-stack/database-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-w7+qWCY9hdJ3RR8+h67uUwJk9SNL9kqUKy9jWerKVImM5lVTAxDdHxaOQfyNETYJqRkjCHhBOQb88HmYMtp8OA=="],
 
-    "@fy-stack/event-construct": ["@fy-stack/event-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-1cmWoSgGbG+B+P4h9NED5tDBKZJXnKK1w5q9Yiz51orALosk5CcfskHayr2IRZY4U5Pye6E6260u238wLQi31g=="],
+    "@fy-stack/event-construct": ["@fy-stack/event-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-z9fpU3JB6L16t2jTKtpFibRK3MNrqT8/vubn699kFU6qUz15+f5/9AdCD35aaQuzAjNwT2NgsuKeJrnDov935g=="],
 
-    "@fy-stack/fullstack-construct": ["@fy-stack/fullstack-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/apigateway-construct": "0.0.147-alpha.303", "@fy-stack/app-construct": "0.0.147-alpha.303", "@fy-stack/auth-construct": "0.0.147-alpha.303", "@fy-stack/cdn-construct": "0.0.147-alpha.303", "@fy-stack/database-construct": "0.0.147-alpha.303", "@fy-stack/event-construct": "0.0.147-alpha.303", "@fy-stack/secret-construct": "0.0.147-alpha.303", "@fy-stack/storage-construct": "0.0.147-alpha.303", "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-bbuQWgBS9N1XMY973sQvC7Gyt1P9LMRigRHfkltIRVwt3OmVoKTFON+5f6kkvtPGGPW3a8XuwuyjTxcB9iXL0g=="],
+    "@fy-stack/fullstack-construct": ["@fy-stack/fullstack-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/apigateway-construct": "0.0.147-alpha.3064", "@fy-stack/app-construct": "0.0.147-alpha.3064", "@fy-stack/auth-construct": "0.0.147-alpha.3064", "@fy-stack/cdn-construct": "0.0.147-alpha.3064", "@fy-stack/database-construct": "0.0.147-alpha.3064", "@fy-stack/event-construct": "0.0.147-alpha.3064", "@fy-stack/secret-construct": "0.0.147-alpha.3064", "@fy-stack/storage-construct": "0.0.147-alpha.3064", "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-osuHCnSd8meHYkLT0AhQM7iThFmhbTgkx8G5/6Fg+vaD1ka8IzIXQcbysIqR5geYVm+BrewxdvEe5zPJHEz5AA=="],
 
-    "@fy-stack/secret-construct": ["@fy-stack/secret-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-pIoL7KTA1VXVBvysMvFjBtxiTSxe+yMJTCYdU4FYQ1pjxcJbgReou5QJsZhOlwqpYgbej7I7I//ptCqVFd764Q=="],
+    "@fy-stack/secret-construct": ["@fy-stack/secret-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-ssc/qUh4bhGtBmdSE1fzAUBM1BLOFNauMHBVm/avJ6bp8iXwfnZ3K4juXqAV5hNj2raWyEbWYcR7JRSaVYoYMA=="],
 
-    "@fy-stack/storage-construct": ["@fy-stack/storage-construct@0.0.147-alpha.303", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.303", "tslib": "^2.3.0" } }, "sha512-QYIWkFXYZQeGH0nKu60VfQmgIsZ+RfdUOxLf8cXl/rmdXiQN5bEp08cOD7ulnQ/gQdFLjIFnL9y59ajWmq+Z4A=="],
+    "@fy-stack/storage-construct": ["@fy-stack/storage-construct@0.0.147-alpha.3064", "", { "dependencies": { "@fy-stack/types": "0.0.147-alpha.3064", "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0", "constructs": "^10.4.4" } }, "sha512-uqLZ2Hpel+U7gcbzRfCvZdaJokHhq6dfsXQ2vRNsc+K3pOywG8RwSFv1Spum3U2CGdEvBhEgvbIgF21WPyQ/aw=="],
 
-    "@fy-stack/types": ["@fy-stack/types@0.0.147-alpha.303", "", { "dependencies": { "tslib": "^2.3.0" } }, "sha512-OrYC2nDMwgI094xH8uZ7UZawZDQ8teIikupd9dPmnLS7NEB9qgaxLko8AR0cNv9HBtOQtBGXW61Tw9f99Ncu/A=="],
+    "@fy-stack/types": ["@fy-stack/types@0.0.147-alpha.3064", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "aws-cdk-lib": "^2.235.0" } }, "sha512-EbTCYbl0QKmxFGzJq4rX++RWUKO7xaSsR9B9BoiqQQkSudTBxEjmNs6F4wiLfuCJzL9hZY3fafVA34Tp6PAFzA=="],
 
     "@fy-tools/rpc-client": ["@fy-tools/rpc-client@0.0.119-alpha.1038", "", { "dependencies": { "@standard-schema/spec": "^1.0.0", "axios": "^1.13.6", "tslib": "^2.3.0" }, "peerDependencies": { "@fy-tools/rpc-server": "0.0.119-alpha.1038" } }, "sha512-93W1+FUxFGr4mYhINGryrT/iH64tdYyQms4ub2lUgdMmz2JlKvX4qR6w06KbIpgCrfuQiwVUzGiiSAKJ48F6KA=="],
 
@@ -2015,6 +2016,8 @@
     "caniuse-api": ["caniuse-api@3.0.0", "", { "dependencies": { "browserslist": "^4.0.0", "caniuse-lite": "^1.0.0", "lodash.memoize": "^4.1.2", "lodash.uniq": "^4.5.0" } }, "sha512-bsTwuIg/BZZK/vreVTYYbSWoe2F+71P7K5QGEX+pT250DZbfU1MQ5prOKpPR+LL6uWKK3KMwMCAS74QB3Um1uw=="],
 
     "caniuse-lite": ["caniuse-lite@1.0.30001757", "", {}, "sha512-r0nnL/I28Zi/yjk1el6ilj27tKcdjLsNqAOZr0yVjWPrSQyHgKI2INaEWw21bAQSv2LXRt1XuCS/GomNpWOxsQ=="],
+
+    "cdk-ecr-deployment": ["cdk-ecr-deployment@4.1.2", "", { "peerDependencies": { "aws-cdk-lib": "^2.80.0", "constructs": "^10.0.5" } }, "sha512-Q6JPgrr9d6h2wXRUlyC1N85edXlMM1tC+0QNr+hdICp66KUH4NraOX1Ms6M/zOxl2xBkx/D9/mvhkY0pXD6w7w=="],
 
     "chai": ["chai@6.2.1", "", {}, "sha512-p4Z49OGG5W/WBCPSS/dH3jQ73kD6tiMmUM+bckNK6Jr5JHMG3k9bg/BvKR8lKmtVBKmOiuVaV2ws8s9oSbwysg=="],
 
@@ -4262,7 +4265,7 @@
 
     "@fig/complete-commander/prettier": ["prettier@3.5.3", "", { "bin": "bin/prettier.cjs" }, "sha512-QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw=="],
 
-    "@fy-stack/app-construct/zod": ["zod@3.25.76", "", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
+    "@fy-stack/app-construct/zod": ["zod@4.3.6", "", {}, "sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg=="],
 
     "@humanfs/node/@humanwhocodes/retry": ["@humanwhocodes/retry@0.3.1", "", {}, "sha512-JBxkERygn7Bv/GbN5Rv8Ul6LVknS+5Bp6RgDC/O8gEBU/yeH5Ui5C/OlWrTb6qct7LjjfT6Re2NxB0ln0yYybA=="],
 

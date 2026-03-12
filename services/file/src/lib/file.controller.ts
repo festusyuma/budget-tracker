@@ -30,6 +30,6 @@ export class FileController {
       throw new HttpException({ message: 'forbidden' }, 403);
     }
 
-    return this.service.getFileUrl(query);
+    return this.service.getFileUrl(query, 'public');
   }
 }
