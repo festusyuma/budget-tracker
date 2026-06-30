@@ -1,4 +1,4 @@
-import { Body, Params } from '@fy-tools/rpc-server';
+import type { Body, Params } from '@fy-tools/rpc-server';
 
 import { ExpenseService } from './expense.service';
 import { createExpense, deleteExpense, expense, updateExpense } from './types';

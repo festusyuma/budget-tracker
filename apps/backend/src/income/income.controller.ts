@@ -1,4 +1,4 @@
-import { Body, Params } from '@fy-tools/rpc-server';
+import type { Body, Params } from '@fy-tools/rpc-server';
 
 import { IncomeService } from './income.service';
 import { createIncome, deleteIncome, income, updateIncome } from './types';

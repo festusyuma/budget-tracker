@@ -1,4 +1,4 @@
-import { Body, Params, Query } from '@fy-tools/rpc-server';
+import type { Body, Params, Query } from '@fy-tools/rpc-server';
 
 import { BudgetPeriodService } from './budget-period.service';
 import {

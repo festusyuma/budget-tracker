@@ -2,13 +2,13 @@ import { BackendApp } from '../schema/app';
 
 export const expense = BackendApp.C.expense;
 
-export const createExpense = expense.R.post_default;
+export const createExpense = expense.R.default.POST;
 export type createExpense = typeof createExpense._schema;
 
-export const updateExpense = expense.R.patch_default;
+export const updateExpense = expense.R.default.PATCH;
 export type updateExpense = typeof updateExpense._schema;
 
-export const deleteExpense = expense.R.delete_$expense_id;
+export const deleteExpense = expense.R.$expense_id.DELETE;
 export type deleteExpense = typeof deleteExpense._schema;
 
 export type ParsedReceiptExpense = {

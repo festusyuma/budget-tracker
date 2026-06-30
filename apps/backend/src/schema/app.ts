@@ -1,6 +1,5 @@
 import { Schema } from '@app/schema';
 import { App } from '@fy-tools/rpc-server-nestjs';
-import { SchemaObject } from '@nestjs/swagger/dist/interfaces/open-api-spec.interface';
 import type { Type } from 'arktype';
 
 export const BackendApp = new App(Schema, {
@@ -25,11 +24,10 @@ export const BackendApp = new App(Schema, {
             };
           },
         },
-      }) as SchemaObject;
+      }) as object;
     } catch (e) {
       console.log('json schema error :: ', e);
-      return {} as SchemaObject;
+      return {};
     }
   },
 });
-

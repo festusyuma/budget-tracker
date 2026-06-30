@@ -2,7 +2,7 @@
 const cdk = require('aws-cdk-lib');
 const {
   ImageAppContainer,
-  NextAppRouterContainer,
+  NextAppRouterCode,
 } = require('@fy-stack/app-construct');
 const { STSClient, GetCallerIdentityCommand } = require('@aws-sdk/client-sts');
 const { type } = require('arktype');
@@ -25,7 +25,8 @@ class ApiAppStack extends cdk.Stack {
 
     new ImageAppContainer(this, 'App', {
       output: './apps/backend',
-      version: '0.0.101',
+      version: '1.0.1082',
+      cmd: ['node', 'main.js'],
       container: {
         file: 'docker-files/api.Dockerfile',
       },
@@ -37,9 +38,10 @@ class WebAppStack extends cdk.Stack {
   constructor(scope, id, props) {
     super(scope, id, props);
 
-    new NextAppRouterContainer(this, 'App', {
+    new NextAppRouterCode(this, 'App', {
       output: './apps/web',
-      version: '0.0.1',
+      version: '0.0.22',
+      cmd: 'node apps/web/server.js',
     });
   }
 }

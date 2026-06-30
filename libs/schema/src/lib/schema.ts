@@ -1,188 +1,146 @@
-import { Schema as AuthSchema } from '@app/auth/schema';
-import { Schema as FileSchema } from '@app/file/schema';
 import { App, Controller, HttpMethod, Route } from '@fy-tools/rpc-server';
 import { type } from 'arktype';
 
-import { BooleanType, DateType, UrlType } from './utils.js';
-
-export const SubscriptionFrequencyType = type(
-  '"daily" | "bi-weekly" | "monthly" | "monthly" | "quarterly" | "semi-annual" | "annually"'
-);
-
-export type SubscriptionFrequencyType = typeof SubscriptionFrequencyType.infer;
-
-export const SubscriptionType = type({
-  id: 'string',
-  name: 'string',
-  amount: 'number',
-  frequency: SubscriptionFrequencyType,
-  start_date: DateType,
-  next_date: DateType,
-  category: 'string',
-  'logo?': 'string',
-});
-
-export type SubscriptionType = typeof SubscriptionType.infer;
-
-export const BudgetPeriodType = type({
-  id: 'string',
-  start_date: DateType,
-  end_date: DateType,
-  name: 'string',
-});
-
-export type BudgetPeriodType = typeof BudgetPeriodType.infer;
-
-export const IncomeType = type({
-  id: 'string',
-  name: 'string',
-  category: 'string',
-  amount: 'number',
-  paid_date: DateType,
-  budget_period_id: 'string',
-});
-
-export type IncomeType = typeof IncomeType.infer;
-
-export const ExpenseType = type({
-  id: 'string',
-  name: 'string',
-  category: 'string',
-  amount: 'number',
-  budget_period_id: 'string',
-  'receipt_url?': UrlType,
-  'due_date?': DateType,
-  'paid_date?': DateType,
-  'subscription?:': SubscriptionType,
-});
-
-export type ExpenseType = typeof ExpenseType.infer;
+import {
+  CashFlow,
+  CashFlowType,
+  Cycle,
+  DefaultResponse,
+  Profile,
+  Reoccurring,
+} from './entities.js';
+import { BooleanType, DateType, PaginationRequest, UrlType } from './utils.js';
 
 export const Schema = new App()
-  .app(AuthSchema)
-  .app(FileSchema)
   .controller(
-    new Controller('subscriptions')
+    new Controller('cash_flow')
+      // create new cash flow, mark as completed
+      // when marked as reoccurring, create a new reoccurring and add id to current cash flow
       .route(
         new Route('', HttpMethod.POST)
-          .body(SubscriptionType.omit('next_date', 'id'))
-          .authorized()
+          .body(CashFlow.omit('id'))
+          .response(DefaultResponse)
       )
-      .route(
-        new Route('', HttpMethod.PATCH).body(SubscriptionType).authorized()
-      )
-      .route(
-        new Route('', HttpMethod.GET)
-          .query(
-            type({
-              'category?': 'string',
-              'frequency?': SubscriptionFrequencyType,
-            })
-          )
-          .response(type({ data: SubscriptionType.array() }))
-          .authorized()
-      )
-      .route(
-        new Route(':subscription_id', HttpMethod.DELETE)
-          .params(type({ subscription_id: 'string' }))
-          .authorized()
-      )
-  )
-  .controller(
-    new Controller('budget-period')
-      .route(
-        new Route('', HttpMethod.POST)
-          .body(
-            BudgetPeriodType.omit('id').merge({
-              'with_subscriptions?': BooleanType,
-            })
-          )
-          .authorized()
-      )
-      .route(
-        new Route('', HttpMethod.GET)
-          .response(type({ data: BudgetPeriodType.array() }))
-          .authorized()
-      )
-      .route(
-        new Route(':budget_period_id', HttpMethod.GET)
-          .params(type({ budget_period_id: 'string' }))
-          .response(
-            type({
-              data: BudgetPeriodType.merge({
-                income: IncomeType.array(),
-                expenses: ExpenseType.array(),
-              }),
-            })
-          )
-          .authorized()
-      )
-      .route(
-        new Route(':budget_period_id', HttpMethod.DELETE)
-          .params(type({ budget_period_id: 'string' }))
-          .authorized()
-      )
-      .route(
-        new Route(':budget_period_id/receipt', HttpMethod.POST)
-          .params(type({ budget_period_id: 'string' }))
-          .body(type({ receipt_url: 'string.url' }))
-          .authorized()
-      )
-      .route(
-        new Route('history', HttpMethod.GET)
-          .query(type({ start_date: DateType, end_date: DateType }))
-          .response(type({ data: BudgetPeriodType.array() }))
-          .authorized()
-      )
-  )
-  .controller(
-    new Controller('income')
-      .route(
-        new Route('', HttpMethod.POST).body(IncomeType.omit('id')).authorized()
-      )
-      .route(new Route('', HttpMethod.PATCH).body(IncomeType).authorized())
-      .route(
-        new Route(':income_id', HttpMethod.DELETE)
-          .params(type({ income_id: 'string' }))
-          .authorized()
-      )
-  )
-  .controller(
-    new Controller('expense')
-      .route(
-        new Route('', HttpMethod.POST)
-          .body(
-            ExpenseType.omit('id', 'subscription?:').merge({
-              'subscription_id?': 'string',
-            })
-          )
-          .authorized()
-      )
+      // update cash flow
       .route(
         new Route('', HttpMethod.PATCH)
           .body(
-            ExpenseType.omit('subscription?:').merge({
-              'subscription_id?': 'string',
+            CashFlow.omit('id')
+              .partial()
+              .merge(type({ id: 'string' }))
+          )
+          .response(DefaultResponse)
+      )
+      // fetch cash flow based on cycle and type
+      .route(
+        new Route('', HttpMethod.GET)
+          .query(
+            PaginationRequest.merge(
+              type({ cycle_id: 'string', type: CashFlowType })
+            )
+          )
+          .response(
+            DefaultResponse.merge(
+              type({ data: { items: CashFlow.array(), total: 'number' } })
+            )
+          )
+      )
+      // generate cash flow list based on items on a  receipt using the ai sdk,
+      // create all cash flow on list but mark as pending
+      .route(
+        new Route('receipt', HttpMethod.POST)
+          .body(type({ file: UrlType, cycle_id: 'string' }))
+          .response(DefaultResponse)
+      )
+  )
+  .controller(
+    new Controller('reoccurring')
+      // update reoccurring
+      .route(
+        new Route('', HttpMethod.PATCH)
+          .body(
+            Reoccurring.omit('id', 'start_date')
+              .partial()
+              .merge(type({ id: 'string' }))
+          )
+          .response(DefaultResponse)
+      )
+      // get all upcoming reoccurring payments, fetch the end date of cycle_id,
+      // find reoccurring with next payment date in cycle do a join to the most recent cash flow
+      .route(
+        new Route('', HttpMethod.GET)
+          .query(
+            PaginationRequest.merge(
+              type({ cycle_id: 'string', type: CashFlowType })
+            )
+          )
+          .response(
+            DefaultResponse.merge(
+              type({ data: { items: Reoccurring.array(), total: 'number' } })
+            )
+          )
+      )
+  )
+  .controller(
+    new Controller('cycle')
+      // create new cycle
+      .route(
+        new Route('', HttpMethod.POST)
+          .body(Cycle.omit('id'))
+          .response(DefaultResponse)
+          .authorized()
+      )
+      // get all cycles
+      .route(
+        new Route('', HttpMethod.GET)
+          .query(
+            PaginationRequest.merge(
+              type({ 'start_date?': DateType, 'end_date?': DateType })
+            )
+          )
+          .response(
+            DefaultResponse.merge(
+              type({ data: { items: Cycle.array(), total: 'number' } })
+            )
+          )
+          .authorized()
+      )
+      // get current cycle
+      .route(
+        new Route('current', HttpMethod.GET)
+          .response(DefaultResponse.merge(type({ data: Cycle })))
+          .authorized()
+      )
+      // get cycle by id
+      .route(
+        new Route(':cycle_id', HttpMethod.GET)
+          .params(type({ cycle_id: 'string' }))
+          .response(DefaultResponse.merge(type({ data: Cycle })))
+          .authorized()
+      )
+      // end cycle by id
+      .route(
+        new Route(':cycle_id/end', HttpMethod.PUT)
+          .params(type({ cycle_id: 'string' }))
+          .body(
+            type({
+              // if true, use the end_date and frequency of previous cycle to create a new one
+              start_new: BooleanType.default('true'),
             })
           )
           .authorized()
       )
-      .route(
-        new Route(':expense_id', HttpMethod.DELETE)
-          .params(type({ expense_id: 'string' }))
-          .authorized()
-      )
   )
   .controller(
-    new Controller('profile').route(
-      new Route('', HttpMethod.GET).response(
-        type({
-          email: 'string',
-          first_name: 'string',
-          last_name: 'string',
-        })
+    new Controller('profile')
+      // fetch logged in user's profile
+      .route(new Route('', HttpMethod.GET).response(Profile))
+      // update logged in user's profile
+      .route(
+        new Route('', HttpMethod.PATCH)
+          .body(Profile.partial())
+          .response(DefaultResponse)
       )
-    )
   )
   .error(400, type({ message: type('string').array() }))
   .error('default', type({ message: 'string' }));

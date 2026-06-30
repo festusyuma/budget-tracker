@@ -1,6 +1,6 @@
 'use server';
 
-import type { Schema } from '@app/schema';
+import type { Schema } from '@app/auth/schema';
 import { type InferError, rpcClient } from '@fy-tools/rpc-client';
 import { createApiFactory } from '@fy-tools/rpc-client-nextjs/server';
 import { redirect } from 'next/navigation';
@@ -14,7 +14,7 @@ export async function refreshToken() {
   /** Attempt to refresh token if auth token cookie has expired */
   if (!accessToken && token.refresh && token.username) {
     try {
-      const res = await client.auth.post_refresh__token({
+      const res = await client.auth.refresh_token.POST({
         body: { username: token.username, refreshToken: token.refresh },
       });
 
@@ -24,7 +24,7 @@ export async function refreshToken() {
           Object.assign(res.data.authToken, { username: token.username })
         );
       }
-    } catch (_) {
+    } catch {
       /* empty */
     }
   }
@@ -32,7 +32,9 @@ export async function refreshToken() {
   if (!accessToken) redirect('/');
 }
 
-const client = rpcClient<Schema>({ baseURL: process.env.BACKEND_BASE_URL });
+const client = rpcClient<Schema>({
+  baseURL: `${process.env.BACKEND_BASE_URL}/api`,
+});
 
 const { createApi } = createApiFactory<InferError<Schema>>({
   getAccessToken: async () => (await getAuthToken()).access,
@@ -40,11 +42,11 @@ const { createApi } = createApiFactory<InferError<Schema>>({
   refreshToken,
 });
 
-export const login = createApi(client.auth.post_login);
+export const login = createApi(client.auth.login.POST, { authorized: false });
 export type login = typeof login.$infer;
 
-export const changePassword = createApi(client.auth.patch_change__password);
+export const changePassword = createApi(client.auth.change_password.PATCH);
 export type changePassword = typeof changePassword.$infer;
 
-export const validateToken = createApi(client.auth.get_validate__token);
+export const validateToken = createApi(client.auth.validate_token.GET);
 export type validateToken = typeof validateToken.$infer;

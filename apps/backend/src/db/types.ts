@@ -4,61 +4,60 @@ export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   : ColumnType<T, T | undefined, T>;
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
-export type BudgetPeriod = {
+import type { StatusEnum, CashFlowType, Frequency } from './enums';
+
+export type CashFlow = {
   id: Generated<string>;
+  name: string;
+  category: string;
+  amount: string;
+  cycle_id: string;
+  receipt_url: string | null;
+  reoccurring_id: string | null;
+  paid_date: Timestamp | null;
+  type: CashFlowType;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
+  status: Generated<StatusEnum>;
+};
+export type Category = {
+  id: Generated<string>;
+  key: string;
+  name: string;
+  created_at: Generated<Timestamp>;
+  updated_at: Generated<Timestamp>;
+};
+export type Cycle = {
+  id: Generated<string>;
+  name: string | null;
   start_date: Timestamp;
   end_date: Timestamp;
-  name: string;
+  frequency: Frequency;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
 };
-export type Expense = {
+export type Reoccurring = {
   id: Generated<string>;
-  name: string;
-  category: string;
-  amount: string;
-  budget_period_id: string;
-  receipt_url: string | null;
-  subscription_id: string | null;
-  due_date: Timestamp | null;
-  paid_date: Timestamp | null;
-  created_at: Generated<Timestamp>;
-  updated_at: Generated<Timestamp>;
-};
-export type Income = {
-  id: Generated<string>;
-  name: string;
-  category: string;
-  amount: string;
-  budget_period_id: string;
-  paid_date: Timestamp;
-  created_at: Generated<Timestamp>;
-  updated_at: Generated<Timestamp>;
-};
-export type Subscription = {
-  id: Generated<string>;
-  name: string;
-  logo: string | null;
-  amount: string;
-  frequency: string;
+  frequency: Frequency;
   start_date: Timestamp;
   next_date: Timestamp;
-  category: string;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
 };
 export type User = {
   id: Generated<string>;
+  cognito_sub_id: string;
   email: string;
+  phone_number: string | null;
   first_name: string;
   last_name: string;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
 };
 export type DB = {
-  BudgetPeriod: BudgetPeriod;
-  Expense: Expense;
-  Income: Income;
-  Subscription: Subscription;
+  CashFlow: CashFlow;
+  Category: Category;
+  Cycle: Cycle;
+  Reoccurring: Reoccurring;
   User: User;
 };

@@ -9,7 +9,7 @@ import { refreshToken } from './auth.request';
 import { getAuthToken } from './util/auth';
 
 const client = rpcClient<Schema>({
-  baseURL: process.env.BACKEND_BASE_URL,
+  baseURL: `${process.env.BACKEND_BASE_URL}/api`,
 });
 
 const apiFactory = createApiFactory<InferError<Schema>>({
@@ -19,11 +19,13 @@ const apiFactory = createApiFactory<InferError<Schema>>({
 });
 
 export const initFileUpload = apiFactory.createApi(
-  client.file.post_init_upload
+  client.file.init_upload.POST,
+  { authorized: false }
 );
+
 export type initFileUpload = typeof initFileUpload.$infer;
 
 export const completeFileUpload = apiFactory.createApi(
-  client.file.patch_complete_upload
+  client.file.complete_upload.PATCH
 );
 export type completeFileUpload = typeof completeFileUpload.$infer;

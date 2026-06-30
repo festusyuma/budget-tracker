@@ -30,11 +30,11 @@ export const app = new App(Schema, {
 
 export const fileController = app.C.file;
 
-export const initUploadRoute = fileController.R.post_init_upload;
+export const initUploadRoute = fileController.R.init_upload.POST;
 export type initUploadRoute = typeof initUploadRoute._schema;
 
-export const completeUploadRoute = fileController.R.patch_complete_upload;
+export const completeUploadRoute = fileController.R.complete_upload.PATCH;
 export type completeUploadRoute = typeof completeUploadRoute._schema;
 
-export const getUrlRoute = fileController.R.get_get_url;
+export const getUrlRoute = fileController.R.get_url.GET;
 export type getUrlRoute = typeof getUrlRoute._schema;

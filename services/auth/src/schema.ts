@@ -21,19 +21,19 @@ export const Schema = new App().controller(
         .response(AuthResponse)
     )
     .route(
-      new Route('set-password', HttpMethod.POST)
+      new Route('set_password', HttpMethod.POST)
         .body(
           type({ username: 'string', password: 'string', session: 'string' })
         )
         .response(AuthResponse)
     )
     .route(
-      new Route('refresh-token', HttpMethod.POST)
+      new Route('refresh_token', HttpMethod.POST)
         .body(type({ username: 'string', refreshToken: 'string' }))
         .response(AuthResponse)
     )
     .route(
-      new Route('create-user', HttpMethod.POST)
+      new Route('create_user', HttpMethod.POST)
         .body(
           type({
             username: 'string.email',
@@ -44,7 +44,7 @@ export const Schema = new App().controller(
         .response(type({ created: 'true' }))
     )
     .route(
-      new Route('change-password', HttpMethod.PATCH)
+      new Route('change_password', HttpMethod.PATCH)
         .body(
           type({
             oldPassword: 'string',
@@ -55,7 +55,7 @@ export const Schema = new App().controller(
         .authorized()
     )
     .route(
-      new Route('forgot-password', HttpMethod.POST)
+      new Route('forgot_password', HttpMethod.POST)
         .body(
           type({
             username: 'string',
@@ -64,7 +64,7 @@ export const Schema = new App().controller(
         .response(type({ success: 'true' }))
     )
     .route(
-      new Route('reset-password', HttpMethod.PATCH)
+      new Route('reset_password', HttpMethod.PATCH)
         .body(
           type({
             username: 'string',
@@ -75,7 +75,7 @@ export const Schema = new App().controller(
         .response(type({ success: 'true' }))
     )
     .route(
-      new Route('validate-token', HttpMethod.GET)
+      new Route('validate_token', HttpMethod.GET)
         .response(
           type({
             username: 'string',

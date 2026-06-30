@@ -1,6 +1,6 @@
 import { type } from 'arktype';
 
-export const PaginationType = type({
+export const PaginationRequest = type({
   'page?': type('string.numeric'),
   'size?': type('string.numeric'),
 }).pipe(
@@ -11,7 +11,7 @@ export const PaginationType = type({
   type({ page: 'number', size: 'number' })
 );
 
-export type PaginationType = typeof PaginationType.infer;
+export type PaginationRequest = typeof PaginationRequest.infer;
 
 export const BooleanType = type('"true" | "false" | boolean').pipe(
   (i) => (typeof i === 'string' ? i === 'true' : i),

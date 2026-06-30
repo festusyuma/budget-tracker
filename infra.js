@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 const cdk = require('aws-cdk-lib');
 const dynamo = require('aws-cdk-lib/aws-dynamodb');
-const ssm = require('aws-cdk-lib/aws-ssm');
 const { FullStackConstruct } = require('@fy-stack/fullstack-construct');
 const { AppType, AppGrant } = require('@fy-stack/types');
 const { STSClient, GetCallerIdentityCommand } = require('@aws-sdk/client-sts');
@@ -47,19 +46,17 @@ class AppStack extends cdk.Stack {
       name: appName,
       ownerArn: props.ownerArn,
       auth: {},
-      storage: { retainOnDelete: isProduction },
+      storage: { retainOnDelete: isProduction, logTable: true },
       lambda: {
         web: {
           type: AppType.NEXT_APP_ROUTER,
-          output: './apps/web',
-          buildParams: {
-            cmd: 'node apps/web/server.js',
-          },
+          reference: `${props.stackName}-web`,
+          version: '0.0.22',
         },
         api: {
           type: AppType.IMAGE_APP,
           reference: `${props.stackName}-api`,
-          buildParams: { cmd: 'node main.js' },
+          version: '1.0.1082',
           attachment: { secret: true },
           grants: [
             AppGrant.EVENT,

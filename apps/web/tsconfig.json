@@ -56,7 +56,7 @@
       "path": "../../services/file"
     },
     {
-      "path": "../../libs/schema"
+      "path": "../../services/auth"
     }
   ]
 }

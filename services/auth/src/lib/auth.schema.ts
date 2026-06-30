@@ -10,29 +10,29 @@ export const app = new App(Schema, {
 
 export const controller = app.C.auth;
 
-export const loginRoute = controller.R.post_login;
+export const loginRoute = controller.R.login.POST;
 export type loginRoute = typeof loginRoute._schema;
 
-export const createUserRoute = controller.R.post_create__user;
+export const createUserRoute = controller.R.create_user.POST;
 export type createUserRoute = typeof createUserRoute._schema;
 
-export const setPasswordRoute = controller.R.post_set__password;
+export const setPasswordRoute = controller.R.set_password.POST;
 export type setPasswordRoute = typeof setPasswordRoute._schema;
 
-export const refreshTokenRoute = controller.R.post_refresh__token;
+export const refreshTokenRoute = controller.R.refresh_token.POST;
 export type refreshTokenRoute = typeof refreshTokenRoute._schema;
 
-export const verifyTokenRoute = controller.R.get_validate__token;
+export const verifyTokenRoute = controller.R.validate_token.GET;
 export type verifyTokenRoute = typeof verifyTokenRoute._schema;
 
-export const logoutRoute = controller.R.post_logout;
+export const logoutRoute = controller.R.logout.POST;
 export type logoutRoute = typeof logoutRoute._schema;
 
-export const changePasswordRoute = controller.R.patch_change__password;
+export const changePasswordRoute = controller.R.change_password.PATCH;
 export type changePasswordRoute = typeof changePasswordRoute._schema;
 
-export const forgotPasswordRoute = controller.R.post_forgot__password;
+export const forgotPasswordRoute = controller.R.forgot_password.POST;
 export type forgotPasswordRoute = typeof forgotPasswordRoute._schema;
 
-export const resetPasswordRoute = controller.R.patch_reset__password;
+export const resetPasswordRoute = controller.R.reset_password.PATCH;
 export type resetPasswordRoute = typeof resetPasswordRoute._schema;

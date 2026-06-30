@@ -7,96 +7,102 @@ generator kysely {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
-  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email      String   @unique
-  first_name String
-  last_name  String
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  cognito_sub_id String
+  email          String   @unique
+  phone_number   String?
+  first_name     String
+  last_name      String
+  created_at     DateTime @default(now())
+  updated_at     DateTime @default(now())
 }
 
-model Subscription {
-  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name       String
-  logo       String?
-  amount     Decimal  @db.Decimal(15, 2)
-  frequency  String
-  start_date DateTime
-  next_date  DateTime
-  category   String
+model Category {
+  id   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key  String
+  name String
+
   created_at DateTime @default(now())
   updated_at DateTime @default(now())
 
+  @@index([key])
+}
+
+model Reoccurring {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  frequency  Frequency
+  start_date DateTime
+  next_date  DateTime
+  created_at DateTime  @default(now())
+  updated_at DateTime  @default(now())
+
   // relations
-  expenses Expense[]
+  cashFlows CashFlow[]
 
   @@index([start_date])
   @@index([next_date])
-  @@index([category])
 }
 
-model BudgetPeriod {
-  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+model Cycle {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String?
   start_date DateTime
   end_date   DateTime
-  name       String
-  created_at DateTime @default(now())
-  updated_at DateTime @default(now())
+  frequency  Frequency
+  created_at DateTime  @default(now())
+  updated_at DateTime  @default(now())
 
   // relations
-  incomes  Income[]
-  expenses Expense[]
+  cashFlow CashFlow[]
 
   @@unique([start_date, end_date])
   @@index([start_date])
   @@index([end_date])
 }
 
-model Income {
-  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name             String
-  category         String
-  amount           Decimal  @db.Decimal(15, 2)
-  budget_period_id String   @db.Uuid
-  paid_date        DateTime
-  created_at       DateTime @default(now())
-  updated_at       DateTime @default(now())
+model CashFlow {
+  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String
+  category       String
+  amount         Decimal      @db.Decimal(15, 2)
+  cycle_id       String       @db.Uuid
+  receipt_url    String?
+  reoccurring_id String?      @db.Uuid
+  paid_date      DateTime?
+  type           CashFlowType
+  created_at     DateTime     @default(now())
+  updated_at     DateTime     @default(now())
+  status         StatusEnum   @default(completed)
 
   // relations
-  budget_period BudgetPeriod @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
+  cycle       Cycle        @relation(fields: [cycle_id], references: [id], onDelete: Cascade)
+  reoccurring Reoccurring? @relation(fields: [reoccurring_id], references: [id], onDelete: Cascade)
 
-  @@index([budget_period_id, category])
-  @@index([budget_period_id])
-  @@index([category])
-}
-
-model Expense {
-  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name             String
-  category         String
-  amount           Decimal   @db.Decimal(15, 2)
-  budget_period_id String    @db.Uuid
-  receipt_url      String?
-  subscription_id  String?   @db.Uuid
-  due_date         DateTime?
-  paid_date        DateTime?
-  created_at       DateTime  @default(now())
-  updated_at       DateTime  @default(now())
-
-  // relations
-  budget_period BudgetPeriod  @relation(fields: [budget_period_id], references: [id], onDelete: Cascade)
-  subscription  Subscription? @relation(fields: [subscription_id], references: [id], onDelete: Cascade)
-
-  @@unique([subscription_id, due_date])
-  @@index([budget_period_id])
-  @@index([budget_period_id, category])
-  @@index([budget_period_id, receipt_url])
-  @@index([budget_period_id, subscription_id])
+  @@index([cycle_id])
+  @@index([cycle_id, category])
+  @@index([cycle_id, reoccurring_id])
+  @@index([cycle_id, reoccurring_id, paid_date])
   @@index([category])
   @@index([receipt_url])
-  @@index([subscription_id])
+  @@index([reoccurring_id])
+}
+
+enum StatusEnum {
+  pending
+  completed
+}
+
+enum CashFlowType {
+  income
+  expense
+}
+
+enum Frequency {
+  daily
+  weekly
+  biweekly
+  monthly
 }
