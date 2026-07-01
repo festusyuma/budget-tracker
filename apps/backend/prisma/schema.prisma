@@ -81,7 +81,7 @@ model CashFlow {
   cycle_id     String       @db.Uuid
   receipt_url  String?
   recurring_id String?      @db.Uuid
-  paid_date    DateTime?
+  paid_date    DateTime
   type         CashFlowType
   created_at   DateTime     @default(now())
   updated_at   DateTime     @default(now())

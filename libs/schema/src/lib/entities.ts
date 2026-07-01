@@ -28,7 +28,7 @@ export const CashFlow = type({
   paid_date: DateType,
   type: CashFlowType,
   cycle_id: 'string',
-  'receipt_url?': 'string',
+  'receipt_url?': 'string | null',
   'status?': '"pending" | "completed"',
 }).merge(
   type.or(
@@ -41,9 +41,9 @@ export type CashFlow = typeof CashFlow.infer;
 
 export const Cycle = type({
   id: 'string',
-  'name?': 'string',
-  startDate: DateType,
-  endDate: DateType,
+  'name?': 'string | null',
+  start_date: DateType,
+  end_date: DateType,
   frequency: FrequencyType,
 });
 

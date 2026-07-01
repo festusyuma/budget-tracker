@@ -111,7 +111,14 @@ export class CashFlowService {
       this.repo.list({ ...filter, page: query.page, size: query.size }),
       this.repo.count(filter),
     ]);
-    return { items, total };
+
+    return {
+      items: items.map((item) => ({
+        ...item,
+        amount: Number(item.amount),
+      })),
+      total,
+    };
   }
 
   async createFromReceipt(

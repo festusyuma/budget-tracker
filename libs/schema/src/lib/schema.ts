@@ -108,7 +108,7 @@ export const Schema = new App()
       // create new cycle
       .route(
         new Route('', HttpMethod.POST)
-          .body(Cycle.omit('id', 'endDate'))
+          .body(Cycle.omit('id', 'end_date'))
           .response(DefaultResponse)
           .authorized()
       )
@@ -150,6 +150,7 @@ export const Schema = new App()
               start_new: BooleanType.default('true'),
             })
           )
+          .response(DefaultResponse)
           .authorized()
       )
   )

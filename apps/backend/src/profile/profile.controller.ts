@@ -1,5 +1,5 @@
 import { AuthGuard, CognitoException, Username } from '@app/auth';
-import type { Body } from '@fy-tools/rpc-server';
+import type { Body, Response } from '@fy-tools/rpc-server';
 import { UseFilters, UseGuards } from '@nestjs/common';
 
 import { ProfileService } from './profile.service';
@@ -12,7 +12,9 @@ export class ProfileController {
   constructor(private service: ProfileService) {}
 
   @getProfile.Handler
-  async getProfile(@Username() email: string) {
+  async getProfile(
+    @Username() email: string
+  ): Promise<Response<getProfile>> {
     return this.service.getUser(email);
   }
 
@@ -20,7 +22,7 @@ export class ProfileController {
   async updateProfile(
     @Username() email: string,
     @updateProfile.Body() body: Body<updateProfile>
-  ) {
+  ): Promise<Response<updateProfile>> {
     await this.service.updateUser(email, body);
   }
 }

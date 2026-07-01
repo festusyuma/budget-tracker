@@ -15,7 +15,7 @@ export type CashFlow = {
   cycle_id: string;
   receipt_url: string | null;
   recurring_id: string | null;
-  paid_date: Timestamp | null;
+  paid_date: Timestamp;
   type: CashFlowType;
   created_at: Generated<Timestamp>;
   updated_at: Generated<Timestamp>;
