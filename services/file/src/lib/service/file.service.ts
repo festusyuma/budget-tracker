@@ -132,7 +132,7 @@ export class FileService {
     return true;
   }
 
-  async getFileUrl(key: string, access: 'public' | 'private') {
+  async getFileUrl(key: string, access: 'public' | 'private' = 'private') {
     return access === 'public'
       ? path.join(this.config.storageDomain, key)
       : this.s3.getSignedUrl(key);

@@ -11,7 +11,6 @@ import {
   NestFastifyApplication,
 } from '@nestjs/platform-fastify';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import type { SchemaObject } from '@nestjs/swagger/dist/interfaces/open-api-spec.interface';
 import { type } from 'arktype';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 
@@ -61,7 +60,7 @@ async function bootstrap() {
       [ErrorSchemaKeys.ALL]: type({
         success: ['boolean', '=', false],
         errors: 'string[]',
-      }).toJsonSchema() as SchemaObject,
+      }).toJsonSchema() as object,
     },
   };
 

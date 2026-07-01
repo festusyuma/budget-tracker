@@ -1,8 +1,12 @@
+import { Schema as AuthSchema } from '@app/auth/schema';
+import { Schema as FileSchema } from '@app/file/schema';
 import { Schema } from '@app/schema';
 import { App } from '@fy-tools/rpc-server-nestjs';
 import type { Type } from 'arktype';
 
-export const BackendApp = new App(Schema, {
+const CombinedSchema = Schema.app(AuthSchema).app(FileSchema);
+
+export const BackendApp = new App(CombinedSchema, {
   toJsonSchema: (schema: Type) => {
     try {
       return schema.toJsonSchema({

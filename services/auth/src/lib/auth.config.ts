@@ -12,17 +12,19 @@ export class AuthConfig {
   headers?: {
     access?: string;
   };
-  disableRoute?: {
-    login?: true;
-    'create-user'?: true;
-    'validate-token'?: true;
-    'refresh-token'?: true;
-    'forgot-password'?: true;
-    'change-password'?: true;
-    'reset-password'?: true;
-    'set-password'?: true;
-    logout?: true;
-  };
+  disableRoute?:
+    | {
+        login?: true;
+        'create_user'?: true;
+        'validate_token'?: true;
+        'refresh_token'?: true;
+        'forgot_password'?: true;
+        'change_password'?: true;
+        'reset_password'?: true;
+        'set_password'?: true;
+        logout?: true;
+      }
+    | '*';
 
   constructor(@Inject(MODULE_OPTIONS_TOKEN) config: AuthConfigType) {
     this.region = config.region;

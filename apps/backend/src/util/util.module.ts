@@ -15,12 +15,13 @@ import { ModelService } from './model.service';
           bucketName: env.get('STORAGE_NAME'),
           tableName: '',
           storageDomain: env.get('STORAGE_DOMAIN'),
+          disableRoute: '*',
         };
       },
       inject: [EnvService],
     }),
   ],
   providers: [ModelService],
-  exports: [EnvModule, ModelService],
+  exports: [EnvModule, ModelService, FileModule],
 })
 export class UtilModule {}

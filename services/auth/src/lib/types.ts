@@ -24,6 +24,12 @@ export type AuthConfigType = {
   };
 };
 
+export type AuthUser = {
+  attributes?: Record<string, string | undefined>;
+  username: string;
+  group?: string;
+};
+
 export type AuthResponse =
   | {
       nextStep: 'DONE';

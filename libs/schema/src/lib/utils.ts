@@ -1,15 +1,9 @@
 import { type } from 'arktype';
 
 export const PaginationRequest = type({
-  'page?': type('string.numeric'),
-  'size?': type('string.numeric'),
-}).pipe(
-  (data) => ({
-    page: Number(data.page ?? 0),
-    size: Number(data.size ?? 10),
-  }),
-  type({ page: 'number', size: 'number' })
-);
+  page: ['string.numeric.parse', '=', '0'],
+  size: ['string.numeric.parse', '=', '0'],
+});
 
 export type PaginationRequest = typeof PaginationRequest.infer;
 

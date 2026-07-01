@@ -1,5 +1,4 @@
 import { App } from '@fy-tools/rpc-server-nestjs';
-import type { SchemaObject } from '@nestjs/swagger/dist/interfaces/open-api-spec.interface';
 import { Type } from 'arktype';
 
 import { Schema } from '../schema';
@@ -25,7 +24,7 @@ export const app = new App(Schema, {
           };
         },
       },
-    }) as SchemaObject,
+    }) as object,
 });
 
 export const fileController = app.C.file;

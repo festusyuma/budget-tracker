@@ -36,6 +36,9 @@ export type S3Options = {
   bucketName: string;
   storageDomain: string;
   prefix?: string;
+  disableRoute?:
+    | { init_upload?: true; complete_upload?: true; get_url?: true }
+    | '*';
   /**
    * S3 bucket is served behind Cloudfront Distribution
    * */

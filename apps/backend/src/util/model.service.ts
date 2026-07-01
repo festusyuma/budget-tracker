@@ -42,6 +42,8 @@ export class ModelService {
     if (!text) throw new Error('unable to generate');
 
     const jsonString = res.text.replace(/```json\n|\n```/g, '').trim();
+    console.log('st ', jsonString, res.text);
+
     return JSON.parse(jsonString) as T;
   }
 }

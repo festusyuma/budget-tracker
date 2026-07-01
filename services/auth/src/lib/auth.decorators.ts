@@ -13,3 +13,10 @@ export const User = createParamDecorator(
     return request.raw.user;
   }
 );
+
+export const Username = createParamDecorator(
+  (data: unknown, ctx: ExecutionContext) => {
+    const request = ctx.switchToHttp().getRequest();
+    return request.raw.user.username;
+  }
+);

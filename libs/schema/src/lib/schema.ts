@@ -4,32 +4,39 @@ import { type } from 'arktype';
 import {
   CashFlow,
   CashFlowType,
+  Category,
   Cycle,
   DefaultResponse,
   Profile,
-  Reoccurring,
+  Recurring,
 } from './entities.js';
-import { BooleanType, DateType, PaginationRequest, UrlType } from './utils.js';
+import { BooleanType, DateType, PaginationRequest } from './utils.js';
 
 export const Schema = new App()
   .controller(
     new Controller('cash_flow')
       // create new cash flow, mark as completed
-      // when marked as reoccurring, create a new reoccurring and add id to current cash flow
+      // when marked as recurring, create a new recurring and add id to current cash flow
       .route(
         new Route('', HttpMethod.POST)
-          .body(CashFlow.omit('id'))
+          .body(
+            CashFlow.omit('id', 'category').merge(
+              type({ 'category?': 'string' })
+            )
+          )
           .response(DefaultResponse)
+          .authorized()
       )
       // update cash flow
       .route(
         new Route('', HttpMethod.PATCH)
           .body(
-            CashFlow.omit('id')
+            CashFlow.omit('id', 'recurring', 'cycle_id')
               .partial()
               .merge(type({ id: 'string' }))
           )
           .response(DefaultResponse)
+          .authorized()
       )
       // fetch cash flow based on cycle and type
       .route(
@@ -44,29 +51,44 @@ export const Schema = new App()
               type({ data: { items: CashFlow.array(), total: 'number' } })
             )
           )
+          .authorized()
+      )
+      // init receipt upload — returns a signed upload url and file key
+      .route(
+        new Route('receipt/init', HttpMethod.POST)
+          .body(
+            type({ mimetype: '"image/jpeg" | "image/png" | "application/pdf"' })
+          )
+          .response(
+            DefaultResponse.merge(
+              type({ data: { uploadUrl: 'string', key: 'string' } })
+            )
+          )
+          .authorized()
       )
       // generate cash flow list based on items on a  receipt using the ai sdk,
       // create all cash flow on list but mark as pending
       .route(
         new Route('receipt', HttpMethod.POST)
-          .body(type({ file: UrlType, cycle_id: 'string' }))
+          .body(type({ file: 'string', cycle_id: 'string' }))
           .response(DefaultResponse)
+          .authorized()
       )
   )
   .controller(
-    new Controller('reoccurring')
-      // update reoccurring
+    new Controller('recurring')
+      // update recurring
       .route(
         new Route('', HttpMethod.PATCH)
           .body(
-            Reoccurring.omit('id', 'start_date')
+            Recurring.omit('id', 'start_date')
               .partial()
               .merge(type({ id: 'string' }))
           )
           .response(DefaultResponse)
       )
-      // get all upcoming reoccurring payments, fetch the end date of cycle_id,
-      // find reoccurring with next payment date in cycle do a join to the most recent cash flow
+      // get all upcoming recurring payments, fetch the end date of cycle_id,
+      // find recurring with next payment date in cycle do a join to the most recent cash flow
       .route(
         new Route('', HttpMethod.GET)
           .query(
@@ -76,7 +98,7 @@ export const Schema = new App()
           )
           .response(
             DefaultResponse.merge(
-              type({ data: { items: Reoccurring.array(), total: 'number' } })
+              type({ data: { items: Recurring.array(), total: 'number' } })
             )
           )
       )
@@ -86,7 +108,7 @@ export const Schema = new App()
       // create new cycle
       .route(
         new Route('', HttpMethod.POST)
-          .body(Cycle.omit('id'))
+          .body(Cycle.omit('id', 'endDate'))
           .response(DefaultResponse)
           .authorized()
       )
@@ -132,14 +154,22 @@ export const Schema = new App()
       )
   )
   .controller(
+    new Controller('category').route(
+      new Route('', HttpMethod.GET)
+        .response(DefaultResponse.merge(type({ data: Category.array() })))
+        .authorized()
+    )
+  )
+  .controller(
     new Controller('profile')
       // fetch logged in user's profile
-      .route(new Route('', HttpMethod.GET).response(Profile))
+      .route(new Route('', HttpMethod.GET).response(Profile).authorized())
       // update logged in user's profile
       .route(
         new Route('', HttpMethod.PATCH)
-          .body(Profile.partial())
+          .body(Profile.omit('email'))
           .response(DefaultResponse)
+          .authorized()
       )
   )
   .error(400, type({ message: type('string').array() }))

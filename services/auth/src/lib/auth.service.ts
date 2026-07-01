@@ -18,6 +18,7 @@ import {
   ForgotPasswordCommand,
   GetUserCommand,
   GlobalSignOutCommand,
+  UsernameExistsException,
 } from '@aws-sdk/client-cognito-identity-provider';
 import { Body } from '@fy-tools/rpc-server';
 import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
@@ -78,16 +79,50 @@ export class AuthService extends CognitoIdentityProviderClient {
       });
     }
 
-    const res = await this.send(
-      new AdminCreateUserCommand({
-        UserPoolId: this.options.userPoolId,
-        Username: payload.username,
-        UserAttributes: attributes,
-        TemporaryPassword: payload.password,
-      })
-    );
+    let username: string | undefined;
+    let res;
 
-    if (!res.User?.Username) {
+    try {
+      res = await this.send(
+        new AdminCreateUserCommand({
+          UserPoolId: this.options.userPoolId,
+          Username: payload.username,
+          UserAttributes: attributes,
+          TemporaryPassword: payload.password,
+        })
+      );
+
+      if (res.User?.Username) username = res.User.Username;
+    } catch (e) {
+      if (!(e instanceof UsernameExistsException)) throw e;
+
+      let loginRes;
+
+      try {
+        loginRes = await this.send(
+          new AdminInitiateAuthCommand({
+            AuthFlow: AuthFlowType.ADMIN_USER_PASSWORD_AUTH,
+            ClientId: this.options.clientId,
+            UserPoolId: this.options.userPoolId,
+            AuthParameters: {
+              SECRET_HASH: this.createHash(payload.username),
+              USERNAME: payload.username,
+              PASSWORD: payload.password,
+            },
+          })
+        );
+      } catch {
+        throw e;
+      }
+
+      if (!loginRes.AuthenticationResult?.AccessToken) {
+        throw e;
+      }
+
+      username = payload.username;
+    }
+
+    if (!username) {
       throw new HttpException(
         { message: 'unable to create user' },
         HttpStatus.INTERNAL_SERVER_ERROR
@@ -97,7 +132,7 @@ export class AuthService extends CognitoIdentityProviderClient {
     await this.send(
       new AdminSetUserPasswordCommand({
         UserPoolId: this.options.userPoolId,
-        Username: payload.username,
+        Username: username,
         Password: payload.password,
         Permanent: true,
       })
@@ -109,7 +144,7 @@ export class AuthService extends CognitoIdentityProviderClient {
           new AdminUpdateUserAttributesCommand({
             UserAttributes: [{ Name: 'email_verified', Value: 'true' }],
             UserPoolId: this.options.userPoolId,
-            Username: payload.username,
+            Username: username,
           })
         );
       } catch (e) {
@@ -123,7 +158,7 @@ export class AuthService extends CognitoIdentityProviderClient {
           new AdminAddUserToGroupCommand({
             GroupName: payload.group,
             UserPoolId: this.options.userPoolId,
-            Username: payload.username,
+            Username: username,
           })
         );
       } catch (e) {

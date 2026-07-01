@@ -2,12 +2,12 @@ import { AuthMiddleware } from '@app/auth';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 
 import { AppController } from './app.controller';
-import { BudgetPeriodModule } from './budget-period/budget-period.module';
+import { CashFlowModule } from './cashflow/cashflow.module';
+import { CategoryModule } from './category/category.module';
+import { CycleModule } from './cycle/cycle.module';
 import { DbModule } from './db/db.module';
-import { ExpenseModule } from './expense/expense.module';
-import { IncomeModule } from './income/income.module';
 import { ProfileModule } from './profile/profile.module';
-import { SubscriptionModule } from './subscription/subscription.module';
+import { RecurringModule } from './recurring/recurring.module';
 import { UtilModule } from './util/util.module';
 
 @Module({
@@ -16,10 +16,10 @@ import { UtilModule } from './util/util.module';
     DbModule,
     ProfileModule,
     UtilModule,
-    SubscriptionModule,
-    BudgetPeriodModule,
-    IncomeModule,
-    ExpenseModule,
+    RecurringModule,
+    CycleModule,
+    CashFlowModule,
+    CategoryModule,
   ],
 })
 export class AppModule implements NestModule {

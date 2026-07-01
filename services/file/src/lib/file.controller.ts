@@ -1,5 +1,5 @@
 import type { Body } from '@fy-tools/rpc-server';
-import { HttpException } from '@nestjs/common';
+import { HttpException, UseGuards } from '@nestjs/common';
 
 import {
   completeUploadRoute,
@@ -7,9 +7,11 @@ import {
   getUrlRoute,
   initUploadRoute,
 } from './file.schema';
+import { FileRoutesGuard } from './file-route.guard';
 import { FileService } from './service/file.service';
 
 @fileController.Controller
+@UseGuards(FileRoutesGuard)
 export class FileController {
   constructor(private service: FileService) {}
 

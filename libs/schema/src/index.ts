@@ -5,7 +5,7 @@ export type {
   DefaultResponse,
   FrequencyType,
   Profile,
-  Reoccurring,
+  Recurring,
 } from './lib/entities.js';
 export { Schema } from './lib/schema.js';
 export type {

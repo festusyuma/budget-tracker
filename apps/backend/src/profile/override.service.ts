@@ -10,9 +10,7 @@ export class OverrideService extends AuthService {
     super(baseOptions);
   }
 
-  override async createUser(
-    payload: Body<createUserRoute>
-  ): Promise<{ created: boolean }> {
+  override async createUser(payload: Body<createUserRoute>) {
     const fn = super.createUser.bind(this);
 
     const existing = await this.repo.findByIdentifier(
@@ -27,18 +25,25 @@ export class OverrideService extends AuthService {
       );
     }
 
-    const res = await fn({
-      username: payload.username,
-      password: payload.password,
-      attributes: { email: payload.username },
-    });
-
-    if (res.created) {
-      await this.repo.create({
+    const res = await this.repo.create(
+      {
         email: payload.username,
         first_name: '',
         last_name: '',
-      });
+      },
+      () =>
+        fn({
+          username: payload.username,
+          password: payload.password,
+          attributes: { email: payload.username },
+        })
+    );
+
+    if (!res?.created) {
+      throw new HttpException(
+        { message: 'unable to create account' },
+        HttpStatus.INTERNAL_SERVER_ERROR
+      );
     }
 
     return res;

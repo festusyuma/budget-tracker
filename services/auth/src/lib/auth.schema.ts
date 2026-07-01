@@ -1,11 +1,10 @@
 import { App } from '@fy-tools/rpc-server-nestjs';
-import { SchemaObject } from '@nestjs/swagger/dist/interfaces/open-api-spec.interface';
 import { Type } from 'arktype';
 
 import { Schema } from '../schema';
 
 export const app = new App(Schema, {
-  toJsonSchema: (schema: Type) => schema.toJsonSchema() as SchemaObject,
+  toJsonSchema: (schema: Type) => schema.toJsonSchema() as object,
 });
 
 export const controller = app.C.auth;

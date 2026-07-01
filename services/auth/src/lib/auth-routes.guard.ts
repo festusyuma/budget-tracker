@@ -1,8 +1,15 @@
-import { CanActivate, ExecutionContext, Inject } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+  Inject,
+} from '@nestjs/common';
 import type { Observable } from 'rxjs';
 
 import { AuthConfig } from './auth.config';
 import { MODULE_OPTIONS_TOKEN } from './auth.definition';
+
+const DISABLED_MESSAGE = 'this route is disabled';
 
 export class AuthRoutesGuard implements CanActivate {
   constructor(@Inject(MODULE_OPTIONS_TOKEN) private options: AuthConfig) {}
@@ -10,15 +17,19 @@ export class AuthRoutesGuard implements CanActivate {
   canActivate(
     context: ExecutionContext
   ): boolean | Promise<boolean> | Observable<boolean> {
-    if (!this.options?.disableRoute) return true;
-    type RouteService = keyof typeof this.options.disableRoute;
+    const disableRoute = this.options?.disableRoute;
+
+    if (!disableRoute) return true;
+    if (disableRoute === '*') throw new ForbiddenException(DISABLED_MESSAGE);
 
     const request = context.switchToHttp().getRequest();
-    const service: RouteService = request.url
-      .replace(/\/+$/, '')
-      .split('/')
-      .at(-1);
+    const service =
+      request.url.split('?')[0].replace(/\/+$/, '').split('/').at(-1) ?? '';
 
-    return !this.options.disableRoute?.[service];
+    if (disableRoute[service as keyof typeof disableRoute]) {
+      throw new ForbiddenException(DISABLED_MESSAGE);
+    }
+
+    return true;
   }
 }

@@ -11,7 +11,11 @@ const env = {
   region: process.env.CDK_DEFAULT_REGION,
 };
 
-const params = type({ ENVIRONMENT: 'string' })(process.env);
+const params = type({
+  ENVIRONMENT: 'string',
+  WEB_VERSION: 'string = "latest"',
+  API_VERSION: 'string = "latest"',
+})(process.env);
 
 if (params instanceof type.errors) throw params;
 
@@ -51,12 +55,12 @@ class AppStack extends cdk.Stack {
         web: {
           type: AppType.NEXT_APP_ROUTER,
           reference: `${props.stackName}-web`,
-          version: '0.0.22',
+          version: params.WEB_VERSION,
         },
         api: {
           type: AppType.IMAGE_APP,
           reference: `${props.stackName}-api`,
-          version: '1.0.1082',
+          version: params.API_VERSION,
           attachment: { secret: true },
           grants: [
             AppGrant.EVENT,

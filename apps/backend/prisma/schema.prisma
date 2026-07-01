@@ -10,29 +10,33 @@ datasource db {
 }
 
 model User {
-  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  cognito_sub_id String
-  email          String   @unique
-  phone_number   String?
-  first_name     String
-  last_name      String
-  created_at     DateTime @default(now())
-  updated_at     DateTime @default(now())
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique
+  phone_number String?
+  first_name   String
+  last_name    String
+  created_at   DateTime @default(now())
+  updated_at   DateTime @default(now())
+
+  // relations
+  cycles    Cycle[]
+  cashFlows CashFlow[]
+  recurring Recurring[]
 }
 
 model Category {
   id   String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  key  String
   name String
 
   created_at DateTime @default(now())
   updated_at DateTime @default(now())
 
-  @@index([key])
+  @@unique([name])
 }
 
-model Reoccurring {
+model Recurring {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String    @db.Uuid
   frequency  Frequency
   start_date DateTime
   next_date  DateTime
@@ -40,14 +44,17 @@ model Reoccurring {
   updated_at DateTime  @default(now())
 
   // relations
+  user      User       @relation(fields: [user_id], references: [id], onDelete: Restrict)
   cashFlows CashFlow[]
 
-  @@index([start_date])
-  @@index([next_date])
+  @@index([user_id])
+  @@index([user_id, start_date])
+  @@index([user_id, next_date])
 }
 
 model Cycle {
   id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String    @db.Uuid
   name       String?
   start_date DateTime
   end_date   DateTime
@@ -56,38 +63,43 @@ model Cycle {
   updated_at DateTime  @default(now())
 
   // relations
+  user     User       @relation(fields: [user_id], references: [id], onDelete: Restrict)
   cashFlow CashFlow[]
 
-  @@unique([start_date, end_date])
-  @@index([start_date])
-  @@index([end_date])
+  @@unique([user_id, start_date, end_date])
+  @@index([user_id])
+  @@index([user_id, start_date])
+  @@index([user_id, end_date])
 }
 
 model CashFlow {
-  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name           String
-  category       String
-  amount         Decimal      @db.Decimal(15, 2)
-  cycle_id       String       @db.Uuid
-  receipt_url    String?
-  reoccurring_id String?      @db.Uuid
-  paid_date      DateTime?
-  type           CashFlowType
-  created_at     DateTime     @default(now())
-  updated_at     DateTime     @default(now())
-  status         StatusEnum   @default(completed)
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id      String       @db.Uuid
+  name         String
+  category     String
+  amount       Decimal      @db.Decimal(15, 2)
+  cycle_id     String       @db.Uuid
+  receipt_url  String?
+  recurring_id String?      @db.Uuid
+  paid_date    DateTime?
+  type         CashFlowType
+  created_at   DateTime     @default(now())
+  updated_at   DateTime     @default(now())
+  status       StatusEnum   @default(completed)
 
   // relations
-  cycle       Cycle        @relation(fields: [cycle_id], references: [id], onDelete: Cascade)
-  reoccurring Reoccurring? @relation(fields: [reoccurring_id], references: [id], onDelete: Cascade)
+  user      User       @relation(fields: [user_id], references: [id], onDelete: Restrict)
+  cycle     Cycle      @relation(fields: [cycle_id], references: [id], onDelete: Restrict)
+  recurring Recurring? @relation(fields: [recurring_id], references: [id], onDelete: SetNull)
 
-  @@index([cycle_id])
-  @@index([cycle_id, category])
-  @@index([cycle_id, reoccurring_id])
-  @@index([cycle_id, reoccurring_id, paid_date])
-  @@index([category])
+  @@index([user_id])
+  @@index([user_id, cycle_id])
+  @@index([user_id, cycle_id, category])
+  @@index([user_id, cycle_id, recurring_id])
+  @@index([user_id, cycle_id, recurring_id, paid_date])
+  @@index([user_id, category])
+  @@index([user_id, recurring_id])
   @@index([receipt_url])
-  @@index([reoccurring_id])
 }
 
 enum StatusEnum {

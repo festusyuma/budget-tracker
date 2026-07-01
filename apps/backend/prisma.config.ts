@@ -1,5 +1,6 @@
 import 'dotenv/config';
 
+console.log(__dirname);
 import { defineConfig, env } from 'prisma/config';
 
 export default defineConfig({

@@ -10,3 +10,6 @@ export const profileController = BackendApp.C.profile;
 
 export const getProfile = profileController.R.default.GET;
 export type getProfile = typeof getProfile._schema;
+
+export const updateProfile = profileController.R.default.PATCH;
+export type updateProfile = typeof updateProfile._schema;
