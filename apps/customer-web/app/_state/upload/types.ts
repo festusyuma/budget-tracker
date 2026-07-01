@@ -12,4 +12,3 @@ export type FileInputProps = FormInputProps & {
 };
 
 export type FileData = { file?: File; url?: string; uploading?: boolean };
-

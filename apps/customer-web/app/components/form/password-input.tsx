@@ -1,6 +1,6 @@
 'use client';
 
-import { EyeClosedIcon,EyeOpenIcon } from '@radix-ui/react-icons';
+import { EyeClosedIcon, EyeOpenIcon } from '@radix-ui/react-icons';
 import { ReactNode, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 

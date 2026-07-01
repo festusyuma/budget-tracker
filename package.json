@@ -14,7 +14,7 @@
       "build:all": {
         "dependsOn": [
           "@app/backend:build",
-          "@app/web:build",
+          "@app/customer-web:build",
           "@app/backend:build:events"
         ],
         "executor": "nx:noop"

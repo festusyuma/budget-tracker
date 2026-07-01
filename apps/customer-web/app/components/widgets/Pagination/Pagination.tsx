@@ -25,7 +25,7 @@ export function Pagination(props: Props) {
   const getPageLink = useCallback(
     (page: number) => {
       const params = new URLSearchParams(searchParams);
-      params.set("page", page.toString());
+      params.set('page', page.toString());
 
       return `?${params.toString()}`;
     },
@@ -42,7 +42,11 @@ export function Pagination(props: Props) {
         <PaginationContent>
           {page > 0 && (
             <PaginationItem>
-              <PaginationPrevious href={getPageLink(page - 1)} scroll={false} prefetch={true}>
+              <PaginationPrevious
+                href={getPageLink(page - 1)}
+                scroll={false}
+                prefetch={true}
+              >
                 Previous
               </PaginationPrevious>
             </PaginationItem>
@@ -50,7 +54,11 @@ export function Pagination(props: Props) {
 
           {page < totalPages - 1 && (
             <PaginationItem>
-              <PaginationNext href={getPageLink(page + 1)} scroll={false} prefetch={true}>
+              <PaginationNext
+                href={getPageLink(page + 1)}
+                scroll={false}
+                prefetch={true}
+              >
                 Next
               </PaginationNext>
             </PaginationItem>
