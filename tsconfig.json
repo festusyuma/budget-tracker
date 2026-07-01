@@ -13,7 +13,7 @@
       "path": "./services/env"
     },
     {
-      "path": "./apps/web"
+      "path": "./apps/customer-web"
     },
     {
       "path": "./services/auth"

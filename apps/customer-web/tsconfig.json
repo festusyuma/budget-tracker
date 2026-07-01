@@ -30,8 +30,8 @@
     "rootDir": "."
   },
   "include": [
-    "../../apps/web/.next/types/**/*.ts",
-    "../../dist/apps/web/.next/types/**/*.ts",
+    "../../apps/customer-web/.next/types/**/*.ts",
+    "../../dist/apps/customer-web/.next/types/**/*.ts",
     "app/**/*.js",
     "app/**/*.jsx",
     "app/**/*.ts",

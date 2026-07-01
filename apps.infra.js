@@ -39,9 +39,9 @@ class WebAppStack extends cdk.Stack {
     super(scope, id, props);
 
     new NextAppRouterCode(this, 'App', {
-      output: './apps/web',
+      output: './apps/customer-web',
       version: '0.0.22',
-      cmd: 'node apps/web/server.js',
+      cmd: 'node apps/customer-web/server.js',
     });
   }
 }

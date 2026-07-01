@@ -11,4 +11,4 @@ RUN ls
 # Copy in the built dependencies
 COPY ./.next/standalone ./
 
-CMD ["node", "./apps/web/server.js"]
+CMD ["node", "./apps/customer-web/server.js"]

@@ -64,11 +64,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            apps/web/.next/cache
-            apps/web/.next/trace
-            apps/web/.next/trace-build
-            apps/web/.next/turbopack
-          key: ${{ runner.os }}-web-build-${{ hashFiles('**/bun.lock') }}-${{ hashFiles('apps/web') }}
+            apps/customer-web/.next/cache
+            apps/customer-web/.next/trace
+            apps/customer-web/.next/trace-build
+            apps/customer-web/.next/turbopack
+          key: ${{ runner.os }}-web-build-${{ hashFiles('**/bun.lock') }}-${{ hashFiles('apps/customer-web') }}
           restore-keys: |
             ${{ runner.os }}-web-build
 
